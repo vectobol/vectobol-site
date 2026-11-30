@@ -2,11 +2,9 @@
 /**
  * Fil d’Ariane Yoast SEO — VECTOBOL
  *
- * Première étape : activation uniquement sur la page Gutenberg
- * française de la liste des espèces (especes-fr).
- *
- * Le fil d’Ariane est inséré avant le contenu Gutenberg.
- * Le dernier libellé reprend le premier titre H1 du contenu.
+ * Affichage sur les pages WordPress construites avec Gutenberg,
+ * dans les trois langues, à l’exception des pages d’accueil.
+ * Les pages Elementor et les contenus sans bloc H1 restent exclus.
  */
 
 if (!defined('ABSPATH')) {
@@ -45,22 +43,50 @@ function vb_breadcrumbs_find_h1_in_blocks($blocks) {
 }
 
 /**
- * Remplace le libellé du dernier élément Yoast par le H1 Gutenberg.
- * Pour cette première étape, le filtre ne concerne que especes-fr.
+ * Renvoie le H1 de la page courante si elle peut recevoir un fil d’Ariane.
+ *
+ * Conditions :
+ * - page WordPress (pas article, archive ou autre contenu) ;
+ * - pas une page d’accueil ;
+ * - contenu construit avec Gutenberg ;
+ * - pas une page éditée avec Elementor ;
+ * - présence d’un bloc H1 Gutenberg.
  */
-function vb_breadcrumbs_use_gutenberg_h1($links) {
-    if (!is_page('especes-fr') || empty($links) || !is_array($links)) {
-        return $links;
+function vb_breadcrumbs_get_current_page_h1() {
+    if (
+        is_admin() ||
+        !is_singular('page') ||
+        is_front_page() ||
+        is_home()
+    ) {
+        return '';
     }
 
     $post = get_post(get_queried_object_id());
 
-    if (!$post) {
-        return $links;
+    if (!$post || !has_blocks($post->post_content)) {
+        return '';
+    }
+
+    // Exclut explicitement les pages éditées avec Elementor.
+    if (get_post_meta($post->ID, '_elementor_edit_mode', true) === 'builder') {
+        return '';
     }
 
     $blocks = parse_blocks($post->post_content);
-    $h1 = vb_breadcrumbs_find_h1_in_blocks($blocks);
+
+    return vb_breadcrumbs_find_h1_in_blocks($blocks);
+}
+
+/**
+ * Remplace le libellé du dernier élément Yoast par le H1 Gutenberg.
+ */
+function vb_breadcrumbs_use_gutenberg_h1($links) {
+    if (empty($links) || !is_array($links)) {
+        return $links;
+    }
+
+    $h1 = vb_breadcrumbs_get_current_page_h1();
 
     if ($h1 === '') {
         return $links;
@@ -77,21 +103,20 @@ function vb_breadcrumbs_use_gutenberg_h1($links) {
 add_filter('wpseo_breadcrumb_links', 'vb_breadcrumbs_use_gutenberg_h1', 20);
 
 /**
- * Insère le fil d’Ariane juste avant le contenu Gutenberg.
- * Limité à la page pilote pour éviter toute incidence sur Elementor.
+ * Insère le fil d’Ariane avant le contenu Gutenberg.
  */
-function vb_breadcrumbs_insert_before_species_list($content) {
+function vb_breadcrumbs_insert_before_page_content($content) {
     if (
         is_admin() ||
-        !is_singular('page') ||
-        !is_page('especes-fr') ||
         !in_the_loop() ||
         !is_main_query()
     ) {
         return $content;
     }
 
-    if (!function_exists('yoast_breadcrumb')) {
+    $h1 = vb_breadcrumbs_get_current_page_h1();
+
+    if ($h1 === '' || !function_exists('yoast_breadcrumb')) {
         return $content;
     }
 
@@ -101,18 +126,30 @@ function vb_breadcrumbs_insert_before_species_list($content) {
         return $content;
     }
 
-    return '<nav class="vb-breadcrumbs" aria-label="' . esc_attr__('Fil d’Ariane', 'vectobol-child') . '">' .
+    $language = function_exists('pll_current_language')
+        ? pll_current_language('slug')
+        : '';
+
+    $aria_label = 'Fil d’Ariane';
+
+    if ($language === 'en') {
+        $aria_label = 'Breadcrumb';
+    } elseif ($language === 'es') {
+        $aria_label = 'Ruta de navegación';
+    }
+
+    return '<nav class="vb-breadcrumbs" aria-label="' . esc_attr($aria_label) . '">' .
         $breadcrumb .
         '</nav>' .
         $content;
 }
-add_filter('the_content', 'vb_breadcrumbs_insert_before_species_list', 5);
+add_filter('the_content', 'vb_breadcrumbs_insert_before_page_content', 5);
 
 /**
- * Charge le style du fil d’Ariane uniquement sur la page pilote.
+ * Charge le style sur les pages Gutenberg éligibles.
  */
 function vb_breadcrumbs_enqueue_style() {
-    if (!is_page('especes-fr')) {
+    if (vb_breadcrumbs_get_current_page_h1() === '') {
         return;
     }
 
