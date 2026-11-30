@@ -2,6 +2,9 @@
 
 define('VECTOBOL_CACHE_VERSION', 'v1');
 
+/* Fil d’Ariane Yoast pour les pages Gutenberg VECTOBOL. */
+require_once get_stylesheet_directory() . '/inc/yoast-breadcrumbs.php';
+
 
 /* =========================================================
    1. CONTEXT DETECTION
