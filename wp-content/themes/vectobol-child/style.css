@@ -83,10 +83,11 @@ body.admin-bar #site-header {
     color: #315d70;
 }
 
-/* Liste des rubriques */
+/* Liste des rubriques : légèrement plus petite que le texte courant */
 .vb-sommaire ul {
     margin: 0;
     padding-left: 22px;
+    font-size: 0.95em;
     line-height: 1.8;
 }
 
