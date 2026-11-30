@@ -4,6 +4,7 @@ define('VECTOBOL_CACHE_VERSION', 'v1');
 
 /* Fil d’Ariane Yoast pour les pages Gutenberg VECTOBOL. */
 require_once get_stylesheet_directory() . '/inc/yoast-breadcrumbs.php';
+require_once get_stylesheet_directory() . '/inc/recent-posts.php';
 
 
 /* =========================================================
