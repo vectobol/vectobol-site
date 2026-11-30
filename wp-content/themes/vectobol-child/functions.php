@@ -150,22 +150,6 @@ add_action('wp_enqueue_scripts', function () {
         );
     }
 
-    /* Leaflet : requis uniquement par la fiche espèce. */
-    wp_enqueue_style(
-        'leaflet',
-        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-        [],
-        null
-    );
-
-    wp_enqueue_script(
-        'leaflet',
-        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-        [],
-        null,
-        true
-    );
-
     $js_path = get_stylesheet_directory() . '/js/species/index.js';
 
     wp_enqueue_script(
@@ -203,6 +187,79 @@ function vb_is_occurrences_page() {
 }
 
 
+/* =========================================================
+   LEAFLET — CHARGEMENT COMMUN
+   Fiches espèces, carte des occurrences et pages Contact.
+========================================================= */
+
+function vb_is_contact_map_page() {
+    if (!is_singular('page')) {
+        return false;
+    }
+
+    $post = get_post(get_queried_object_id());
+
+    return $post &&
+        strpos($post->post_content, 'vb-contact-details') !== false;
+}
+
+function vb_needs_leaflet() {
+    return (
+        vb_is_species_template() ||
+        vb_is_occurrences_page() ||
+        vb_is_contact_map_page()
+    );
+}
+
+add_action('wp_enqueue_scripts', function () {
+
+    if (!vb_needs_leaflet()) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'leaflet',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+        [],
+        '1.9.4'
+    );
+
+    wp_enqueue_script(
+        'leaflet',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+        [],
+        '1.9.4',
+        true
+    );
+
+});
+
+
+/* =========================================================
+   CONTACT — INITIALISATION DE LA CARTE LEMUMSS
+========================================================= */
+
+add_action('wp_enqueue_scripts', function () {
+
+    if (!vb_is_contact_map_page()) {
+        return;
+    }
+
+    $js_path = get_stylesheet_directory() . '/js/contact-map.js';
+
+    if (file_exists($js_path)) {
+        wp_enqueue_script(
+            'vectobol-contact-map',
+            get_stylesheet_directory_uri() . '/js/contact-map.js',
+            ['leaflet'],
+            filemtime($js_path),
+            true
+        );
+    }
+
+});
+
+
 add_action('wp_enqueue_scripts', function () {
 
     if (!vb_is_occurrences_page()) return;
@@ -233,27 +290,12 @@ add_action('wp_enqueue_scripts', function () {
     ========================= */
 
     wp_enqueue_style(
-        'leaflet',
-        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-        [],
-        null
-    );
-
-    wp_enqueue_style(
         'leaflet-markercluster-default',
         'https://unpkg.com/leaflet.markercluster@2.0.0-beta.2/dist/MarkerCluster.Default.css',
         ['leaflet'],
         null
     );
 
-
-    wp_enqueue_script(
-        'leaflet',
-        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-        [],
-        null,
-        true
-    );
 
     wp_enqueue_script(
         'leaflet-markercluster',
