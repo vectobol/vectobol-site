@@ -1,340 +1,121 @@
+
 /* =========================================================
-   VECTOBOL — LISTE DES ESPÈCES
-   Styles isolés dans #taxo-app
+   SPECIES LIST — STATUS
 ========================================================= */
 
-/* 1. TYPOGRAPHIE */
-#taxo-app {
-  --taxo-font-base: 1.20rem;
-  --taxo-font-small: 1.10rem;
-  font-size: var(--taxo-font-base);
+
+.species-status {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 8px;
+    vertical-align: middle;
 }
 
-/* 2. STATUTS */
-#taxo-app .species-status {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-left: 8px;
-  vertical-align: middle;
+
+.status-ready {
+    background: #2e9d50;
 }
 
-#taxo-app .status-ready { background: #2e9d50; }
-#taxo-app .status-progress { background: #e5a900; }
-#taxo-app .status-draft { background: #c94a4a; }
-#taxo-app .status-none { background: #999; }
 
-/* 3. TABLEAU ET DÉFILEMENT */
-#taxo-app .taxo-table-scroll {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
+.status-progress {
+    background: #e5a900;
 }
 
-#taxo-app #taxoTable {
-  width: 100%;
-  min-width: 900px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: var(--taxo-font-base);
+
+.status-draft {
+    background: #c94a4a;
 }
 
-#taxo-app #taxoTable th {
-  position: relative;
+.status-none {
+    background: #999;
 }
 
-#taxo-app #taxoTable th,
-#taxo-app #taxoTable td {
-  text-align: left;
-  vertical-align: middle;
-  padding: 0.65rem 0.8rem;
-  line-height: 1.35;
-  font-size: var(--taxo-font-base);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* =========================================================
+   FILTRE STATUT + RECHERCHE
+========================================================= */
+
+.right-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    flex-wrap: nowrap;
 }
 
-#taxo-app #taxoTable thead th {
-  font-weight: 600;
-  font-size: calc(var(--taxo-font-base) * 0.95);
+
+/* =========================================================
+   FILTRE STATUT
+========================================================= */
+
+.status-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
 
-/* 4. FILTRES DU TABLEAU */
-#taxo-app .filter-row th {
-  background: #f5f5f5;
-  padding: 6px;
+.status-filter-label {
+    white-space: nowrap;
 }
 
-#taxo-app #taxoTable select.f {
-  width: 100%;
-  box-sizing: border-box;
-  font-size: var(--taxo-font-base);
-  line-height: 1.4;
+#statusFilter {
+    width: 150px;
+    min-width: 150px;
+    box-sizing: border-box;
 }
 
-#taxo-app #taxoTable select.f option {
-  font-size: var(--taxo-font-base);
+.status-filter-dot {
+    width: 10px;
+    height: 10px;
+    margin-left: 0;
+    flex: 0 0 10px;
 }
 
-/* 5. ALTERNANCE DES LIGNES */
-#taxo-app #taxoTable tbody tr:nth-child(even) {
-  background: #f6f8fa;
+
+/* =========================================================
+   RECHERCHE GLOBALE
+========================================================= */
+
+.global-search {
+    width: 240px;
+    flex: 0 0 240px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
 }
 
-#taxo-app #taxoTable tbody tr:hover {
-  background: #eef3f8;
+
+/* Loupe */
+
+.global-search .search-icon {
+    flex: 0 0 auto;
+    margin-right: 6px;
 }
 
-/* 6. LIENS ET ICÔNES ÉCOLOGIQUES */
-#taxo-app .species-link,
-#taxo-app .no-link {
-  color: #000;
-  text-decoration: none;
+
+/* Champ de recherche */
+
+.global-search #globalSearch {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
-#taxo-app .eco-icon {
-  margin-right: 6px;
+/* =========================================================
+   TABLEAU — DÉFILEMENT HORIZONTAL
+========================================================= */
+
+.taxo-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
 }
 
-#taxo-app .eco-icon.off {
-  opacity: 0.4;
-}
-
-/* 7. BARRE SUPÉRIEURE */
-#taxo-app .top-bar {
-  font-size: var(--taxo-font-base);
-}
-
-#taxo-app .top-row-1 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  background: #eef1f4;
-  border: 1px solid #d8dee6;
-  border-radius: 6px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
-}
-
-#taxo-app .top-row-2 {
-  display: flex;
-  flex-wrap: wrap;
-  background: #f5f5f5;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 10px;
-}
-
-#taxo-app .top-row-2 select,
-#taxo-app .top-row-2 option {
-  font-size: var(--taxo-font-base);
-}
-
-#taxo-app .left-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* 8. BLOCS DE FILTRES */
-#taxo-app .filter-box,
-#taxo-app .filter-box-small {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 36px;
-}
-
-#taxo-app .filter-box { min-width: 180px; }
-#taxo-app .filter-box-small { min-width: 120px; }
-
-/* 9. BOUTONS CLEAR */
-#taxo-app .filter-box .clear,
-#taxo-app .filter-box-small .clear {
-  position: absolute;
-  top: 2px;
-  left: 4px;
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  line-height: 1;
-  background: white;
-  border: 1px solid #ccc;
-  border-radius: 3px;
-  cursor: pointer;
-  z-index: 10;
-  opacity: 0;
-  pointer-events: none;
-  transition: 0.15s;
-}
-
-#taxo-app .filter-box .clear:hover,
-#taxo-app .filter-box-small .clear:hover {
-  background: #ffecec;
-  border-color: #cc0000;
-}
-
-#taxo-app .filter-box.has-value .clear,
-#taxo-app .filter-box-small.has-value .clear {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-#taxo-app .filter-box select,
-#taxo-app .filter-box-small select {
-  width: 100%;
-  box-sizing: border-box;
-  padding-left: 22px;
-}
-
-/* 10. FILTRE ÉCOLOGIQUE */
-#taxo-app .eco-filter {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  margin-right: 10px;
-}
-
-#taxo-app .eco-filter input {
-  transform: translateY(1px);
-}
-
-/* 11. RÉINITIALISATION GLOBALE */
-#taxo-app #resetAll {
-  background: #ffd400;
-  color: #1a1a1a;
-  border: 1px solid #e0b800;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease-in-out;
-}
-
-#taxo-app #resetAll:hover {
-  background: #ffdf33;
-  border-color: #caa600;
-}
-
-#taxo-app #resetAll:active {
-  transform: scale(0.97);
-}
-
-/* 12. EN-TÊTE DU TABLEAU */
-#taxo-app #taxoTable thead tr:not(.filter-row) th {
-  background: #2f3b46;
-  color: #fff;
-  font-weight: 600;
-  border-bottom: 1px solid #1f2a33;
-}
-
-/* 13. FILTRE DE STATUT ET RECHERCHE */
-#taxo-app .right-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 20px;
-  flex-wrap: nowrap;
-}
-
-#taxo-app .status-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-#taxo-app .status-filter-label {
-  white-space: nowrap;
-}
-
-#taxo-app #statusFilter {
-  width: 150px;
-  min-width: 150px;
-  box-sizing: border-box;
-}
-
-#taxo-app .status-filter-dot {
-  width: 10px;
-  height: 10px;
-  margin-left: 0;
-  flex: 0 0 10px;
-}
-
-#taxo-app .global-search {
-  width: 240px;
-  flex: 0 0 240px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-}
-
-#taxo-app .global-search .search-icon {
-  flex: 0 0 auto;
-  margin-right: 6px;
-}
-
-#taxo-app .global-search #globalSearch {
-  flex: 1 1 auto;
-  width: auto;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-#taxo-app .top-bar input[type="text"] {
-  height: 30px;
-  padding: 6px 10px;
-  font-size: var(--taxo-font-base);
-  box-sizing: border-box;
-}
-
-/* 14. PAGINATION */
-#taxo-app #pager {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 14px;
-  white-space: nowrap;
-  font-size: var(--taxo-font-base);
-  line-height: 1.2;
-}
-
-#taxo-app .pager-left,
-#taxo-app .pager-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-#taxo-app .pager-left {
-  flex-shrink: 0;
-}
-
-#taxo-app #pager button,
-#taxo-app #pager span,
-#taxo-app #pager label {
-  font: inherit;
-}
-
-#taxo-app #pageSize {
-  width: auto;
-  min-width: 70px;
-  max-width: 120px;
-  padding: 3px 6px;
-  font: inherit;
-}
-
-#taxo-app #pageSize option {
-  font: inherit;
+#taxoTable {
+    min-width: 900px;
 }
