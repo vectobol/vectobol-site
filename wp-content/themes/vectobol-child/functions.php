@@ -17,9 +17,9 @@ function vb_is_list_page() {
 
     // adapte ici si tu as d'autres pages liste
     return is_page([
-        'les-especes',
-        'las-especies',
-        'the-species',
+        'especes-fr',
+        'especes-es',
+        'especes-en',
     
         'reduviidae-fr',
         'reduviidae-es',
