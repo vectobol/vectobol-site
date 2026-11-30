@@ -1,0 +1,34 @@
+/* =========================================================
+   FIL D’ARIANE — VECTOBOL
+   Première étape : page Gutenberg especes-fr
+========================================================= */
+
+.vb-breadcrumbs {
+    margin: 0 0 12px;
+    color: #687386;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.vb-breadcrumbs a {
+    color: #526579;
+    text-decoration: none;
+}
+
+.vb-breadcrumbs a:hover,
+.vb-breadcrumbs a:focus {
+    color: #1d5b78;
+    text-decoration: underline;
+}
+
+.vb-breadcrumbs .breadcrumb_last {
+    color: #687386;
+    font-weight: 500;
+}
+
+@media (max-width: 767px) {
+    .vb-breadcrumbs {
+        margin-bottom: 10px;
+        font-size: 0.75rem;
+    }
+}
