@@ -148,7 +148,7 @@ function render() {
 
 
         rows =
-            state.filtered.slice(
+            rows.slice(
                 start,
                 start + state.rowsPerPage
             );
