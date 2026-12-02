@@ -225,6 +225,32 @@
 }
 
 
+/* En-têtes triables : le bouton conserve l'apparence de l'en-tête */
+#vb-collaborators .vb-collaborators-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+#vb-collaborators .vb-collaborators-sort:hover,
+#vb-collaborators .vb-collaborators-sort:focus-visible {
+    color: #e6f0f0;
+    text-decoration: underline;
+}
+
+#vb-collaborators .vb-collaborators-sort:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+
 /* ==========================================================
    TABLE BODY
 ========================================================== */
