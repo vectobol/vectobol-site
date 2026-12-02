@@ -16,7 +16,11 @@ const state = {
 
     rowsPerPage: 10,
 
-    currentPage: 1
+    currentPage: 1,
+
+    sortKey: "nom",
+
+    sortDirection: "asc"
 
 };
 
@@ -105,10 +109,33 @@ function render() {
 
 
 
-    let rows =
-        state.filtered;
+    let rows = [...state.filtered];
 
+    const getSortValue = (collaborator, key) => {
+        if (key === "nom") {
+            return `${collaborator.nom ?? ""} ${collaborator.prenom ?? ""}`.trim();
+        }
 
+        if (key === "roles") {
+            return Object.keys(collaborator.roles || {})
+                .filter(role => collaborator.roles[role] === true)
+                .sort()
+                .join(" ");
+        }
+
+        return collaborator[key] ?? "";
+    };
+
+    rows.sort((a, b) => {
+        const comparison = String(getSortValue(a, state.sortKey))
+            .localeCompare(
+                String(getSortValue(b, state.sortKey)),
+                document.documentElement.lang || "fr",
+                { numeric: true, sensitivity: "base" }
+            );
+
+        return state.sortDirection === "asc" ? comparison : -comparison;
+    });
 
     if (state.rowsPerPage !== "all") {
 
@@ -132,7 +159,9 @@ function render() {
 
     createTable(
         container,
-        rows
+        rows,
+        state.sortKey,
+        state.sortDirection
     );
 
 
@@ -230,6 +259,22 @@ function changeRowsPerPage(value) {
 
 function attachEvents() {
 
+    container.addEventListener("click", event => {
+        const sortButton = event.target.closest("[data-sort]");
+        if (!sortButton) return;
+
+        const nextKey = sortButton.dataset.sort;
+
+        if (state.sortKey === nextKey) {
+            state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+        } else {
+            state.sortKey = nextKey;
+            state.sortDirection = "asc";
+        }
+
+        state.currentPage = 1;
+        render();
+    });
 
     const search =
         document.getElementById(
