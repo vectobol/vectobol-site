@@ -5,6 +5,21 @@
 
 
 /* ==========================================================
+   OUTER FRAME — ALIGNÉ SUR LES SECTIONS DES FICHES ESPÈCES
+========================================================== */
+
+.vb-collaborators-widget {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    background: #fff;
+}
+
+
+/* ==========================================================
    TABLE WRAPPER
 ========================================================== */
 
