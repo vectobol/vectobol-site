@@ -913,14 +913,6 @@ add_action('wp_enqueue_scripts', function () {
 
 
     
-    // pour dataTable
-    wp_enqueue_style(
-        'datatables',
-        'https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css',
-        [],
-        '2.3.4'
-    );
-
     wp_enqueue_style(
             'vectobol-collaborators',
             get_stylesheet_directory_uri() . '/css/collaborators.css',
@@ -930,15 +922,6 @@ add_action('wp_enqueue_scripts', function () {
             )
         );
 
-    wp_enqueue_script(
-        'datatables',
-        'https://cdn.datatables.net/2.3.4/js/dataTables.min.js',
-        [],
-        '2.3.4',
-        true
-    );
-
-
 
 
     $js_path = get_stylesheet_directory() . '/js/collaborators/index.js';
@@ -947,7 +930,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script(
         'vectobol-collaborators',
         get_stylesheet_directory_uri() . '/js/collaborators/index.js',
-        ['datatables'],
+        ['vectobol-i18n'],
         file_exists($js_path) ? filemtime($js_path) : null,
         true
     );
