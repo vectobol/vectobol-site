@@ -1,141 +1,83 @@
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
 export function createTable(
     container,
-    collaborators
+    collaborators,
+    sortKey = "nom",
+    sortDirection = "asc"
 ) {
-
-        const t =
+    const t =
         window.VECTOBOL_I18N?.t
-        ||
-        ((key) => key);
+        || ((key) => key);
 
     function formatRoles(roles = {}) {
-
-
         const labels = [];
 
-
-        if (roles.echantillonnage)
-            labels.push(
-                t("role_echantillonnage")
-            );
-
-
-        if (roles.montage)
-            labels.push(
-                t("role_montage")
-            );
-
-
-        if (roles.identification)
-            labels.push(
-                t("role_identification")
-            );
-
-
-        if (roles.collection)
-            labels.push(
-                t("role_collection")
-            );
-
-
-        if (roles.fiche_espece)
-            labels.push(
-                t("role_fiche_espece")
-            );
-
-
-        if (roles.maintenance_listes)
-            labels.push(
-                t("role_maintenance_listes")
-            );
-
+        if (roles.echantillonnage) labels.push(t("role_echantillonnage"));
+        if (roles.montage) labels.push(t("role_montage"));
+        if (roles.identification) labels.push(t("role_identification"));
+        if (roles.collection) labels.push(t("role_collection"));
+        if (roles.fiche_espece) labels.push(t("role_fiche_espece"));
+        if (roles.maintenance_listes) labels.push(t("role_maintenance_listes"));
 
         return labels.join(" · ");
-
     }
 
+    function sortHeading(key, label) {
+        const active = sortKey === key;
+        const arrow = active ? (sortDirection === "asc" ? " ↑" : " ↓") : "";
+        const direction = active
+            ? (sortDirection === "asc" ? "ascending" : "descending")
+            : "none";
 
-
+        return `
+            <th aria-sort="${direction}">
+                <button
+                    type="button"
+                    class="vb-collaborators-sort"
+                    data-sort="${key}"
+                    aria-label="${escapeHtml(label)} — trier"
+                >${escapeHtml(label)}<span aria-hidden="true">${arrow}</span></button>
+            </th>
+        `;
+    }
 
     let html = `
-
-
-<table id="vb-collaborators">
-
-
-<thead>
-
-<tr>
-
-<th>${t("collaborators_name")}</th>
-
-<th>${t("collaborators_institution")}</th>
-
-<th>${t("collaborators_country")}</th>
-
-<th>${t("collaborators_roles")}</th>
-
-</tr>
-
-</thead>
-
-
-<tbody>
-
-`;
-
-
+        <table id="vb-collaborators">
+            <thead>
+                <tr>
+                    ${sortHeading("nom", t("collaborators_name"))}
+                    ${sortHeading("institution", t("collaborators_institution"))}
+                    ${sortHeading("pays", t("collaborators_country"))}
+                    ${sortHeading("roles", t("collaborators_roles"))}
+                </tr>
+            </thead>
+            <tbody>
+    `;
 
     collaborators.forEach(c => {
-
-
         html += `
-
-
-<tr>
-
-
-<td>
-${c.nom ?? ""} ${c.prenom ?? ""}
-</td>
-
-
-<td>
-${c.institution ?? ""}
-</td>
-
-
-<td>
-${c.pays ?? ""}
-</td>
-
-
-<td>
-${formatRoles(c.roles)}
-</td>
-
-
-</tr>
-
-
-`;
-
-
+            <tr>
+                <td>${escapeHtml(`${c.nom ?? ""} ${c.prenom ?? ""}`.trim())}</td>
+                <td>${escapeHtml(c.institution)}</td>
+                <td>${escapeHtml(c.pays)}</td>
+                <td>${escapeHtml(formatRoles(c.roles))}</td>
+            </tr>
+        `;
     });
 
-
-
     html += `
-
-</tbody>
-
-</table>
-
-`;
-
-
+            </tbody>
+        </table>
+    `;
 
     container.innerHTML = html;
-
-
 }
