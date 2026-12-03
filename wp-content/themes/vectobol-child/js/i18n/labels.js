@@ -90,7 +90,13 @@ const labels = {
           role_identification: "Identification",
           role_collection: "Collection",
           role_fiche_espece: "Fiche espèce",
-          role_maintenance_listes: "Maintenance listes"
+          role_maintenance_listes: "Maintenance listes",
+
+        collaborator_function: "Fonction",
+        collaborator_orcid: "Profil ORCID",
+        collaborator_website: "Site personnel ou professionnel",
+        collaborator_institution_site: "Site de l’institution",
+        collaborator_close: "Fermer",
 
 
 
@@ -189,7 +195,13 @@ const labels = {
         role_identification: "Identification",
         role_collection: "Collection",
         role_fiche_espece: "Species sheet",
-        role_maintenance_listes: "List maintenance"
+        role_maintenance_listes: "List maintenance",
+
+        collaborator_function: "Position",
+        collaborator_orcid: "ORCID profile",
+        collaborator_website: "Personal or professional website",
+        collaborator_institution_site: "Institution website",
+        collaborator_close: "Close",
 
     
   },
@@ -283,7 +295,13 @@ const labels = {
       role_identification: "Identificación",
       role_collection: "Colección",
       role_fiche_espece: "Ficha de especie",
-      role_maintenance_listes: "Mantenimiento de listas"
+      role_maintenance_listes: "Mantenimiento de listas",
+
+    collaborator_function: "Cargo",
+    collaborator_orcid: "Perfil ORCID",
+    collaborator_website: "Sitio personal o profesional",
+    collaborator_institution_site: "Sitio de la institución",
+    collaborator_close: "Cerrar",
 
 
     
