@@ -69,6 +69,9 @@ const labels = {
         collaborators_institution: "Institution",
         collaborators_country: "Pays",
         collaborators_roles: "Rôles",
+        collaborators_profile: "Profil",
+        collaborator_view_profile: "Voir la fiche",
+        collaborator_profile_pending: "En préparation",
 
         collaborators_search: "Rechercher...",
         collaborators_all_roles: "Tous les rôles",
@@ -176,6 +179,12 @@ const labels = {
         collaborators_institution: "Institution",
         collaborators_country: "Country",
         collaborators_roles: "Roles",
+    collaborators_profile: "Perfil",
+    collaborator_view_profile: "Ver ficha",
+    collaborator_profile_pending: "En preparación",
+        collaborators_profile: "Profile",
+        collaborator_view_profile: "View profile",
+        collaborator_profile_pending: "In preparation",
 
         collaborators_search: "Search...",
         collaborators_all_roles: "All roles",
