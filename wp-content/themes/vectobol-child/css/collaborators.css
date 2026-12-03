@@ -542,3 +542,135 @@
     }
 
 }
+
+/* ==========================================================
+   PROFIL COLLABORATEUR — MODALE
+========================================================== */
+
+.vb-collaborator-name {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #245f5b;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.vb-collaborator-name:hover,
+.vb-collaborator-name:focus-visible {
+    color: #173f3c;
+}
+
+.vb-collaborator-modal {
+    width: min(760px, calc(100% - 32px));
+    max-width: 760px;
+    max-height: min(85vh, 900px);
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #263331;
+    overflow: visible;
+}
+
+.vb-collaborator-modal::backdrop {
+    background: rgba(15, 28, 27, 0.68);
+}
+
+.vb-collaborator-modal-panel {
+    position: relative;
+    max-height: min(85vh, 900px);
+    padding: 30px;
+    overflow-y: auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+}
+
+.vb-collaborator-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef2f1;
+    color: #263331;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vb-collaborator-modal-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding-right: 28px;
+    margin-bottom: 22px;
+}
+
+.vb-collaborator-modal-photo {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 175px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 7px;
+    background: #eef2f1;
+}
+
+.vb-collaborator-modal-heading h2 {
+    margin: 4px 0 10px;
+    color: #245f5b;
+    font-size: 1.45rem;
+}
+
+.vb-collaborator-modal-institution,
+.vb-collaborator-modal-function {
+    margin: 5px 0;
+}
+
+.vb-collaborator-modal-function {
+    font-weight: 600;
+}
+
+.vb-collaborator-modal-description {
+    line-height: 1.65;
+}
+
+.vb-collaborator-modal-description a,
+.vb-collaborator-modal-links a {
+    color: #245f5b;
+    text-decoration: underline;
+}
+
+.vb-collaborator-modal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8e6;
+}
+
+@media (max-width: 560px) {
+    .vb-collaborator-modal-panel {
+        padding: 24px 18px;
+    }
+
+    .vb-collaborator-modal-heading {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .vb-collaborator-modal-photo {
+        width: 120px;
+        height: 140px;
+    }
+}
