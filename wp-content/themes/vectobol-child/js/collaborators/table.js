@@ -58,6 +58,7 @@ export function createTable(
                     ${sortHeading("institution", t("collaborators_institution"))}
                     ${sortHeading("pays", t("collaborators_country"))}
                     ${sortHeading("roles", t("collaborators_roles"))}
+                    <th scope="col">${escapeHtml(t("collaborators_profile"))}</th>
                 </tr>
             </thead>
             <tbody>
@@ -74,6 +75,11 @@ export function createTable(
                 <td>${escapeHtml(c.institution)}</td>
                 <td>${escapeHtml(c.pays)}</td>
                 <td>${escapeHtml(formatRoles(c.roles))}</td>
+                <td class="vb-collaborator-profile-cell">
+                    ${c.profile_ready
+                        ? `<button type="button" class="vb-collaborator-profile-link" data-profile-id="${escapeHtml(c.id)}"><span class="vb-profile-status-dot vb-profile-status-ready" aria-hidden="true"></span>${escapeHtml(t("collaborator_view_profile"))}</button>`
+                        : `<span class="vb-collaborator-profile-pending"><span class="vb-profile-status-dot vb-profile-status-pending" aria-hidden="true"></span>${escapeHtml(t("collaborator_profile_pending"))}</span>`}
+                </td>
             </tr>
         `;
     });
