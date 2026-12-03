@@ -82,6 +82,7 @@ const labels = {
         collaborators_search_placeholder: "Rechercher un collaborateur / institution / pays...",
         
         collaborators_reset: "Réinitialiser",
+        collaborators_load_error: "Impossible de charger la liste des collaborateurs. Veuillez réessayer ultérieurement.",
 
         /* COLLABORATOR ROLES */
 
@@ -186,7 +187,8 @@ const labels = {
 
         collaborators_search_placeholder: "Search a contributor / institution, country...",
         
-        collaborators_reset: "Reset", 
+        collaborators_reset: "Reset",
+        collaborators_load_error: "The collaborators list could not be loaded. Please try again later.", 
 
         /* COLLABORATOR ROLES */
 
@@ -287,6 +289,7 @@ const labels = {
      collaborators_search_placeholder: "Buscar un colaborador/institución, país...",
      
       collaborators_reset: "Restablecer",
+      collaborators_load_error: "No se pudo cargar la lista de colaboradores. Inténtelo de nuevo más tarde.",
 
       /* COLLABORATOR ROLES */
 
