@@ -18,7 +18,7 @@ const state = {
 
     currentPage: 1,
 
-    sortKey: "nom",
+    sortKey: null,
 
     sortDirection: "asc"
 
@@ -126,16 +126,19 @@ function render() {
         return collaborator[key] ?? "";
     };
 
-    rows.sort((a, b) => {
-        const comparison = String(getSortValue(a, state.sortKey))
-            .localeCompare(
-                String(getSortValue(b, state.sortKey)),
-                document.documentElement.lang || "fr",
-                { numeric: true, sensitivity: "base" }
-            );
+    // Sans tri demandé, on conserve l'ordre défini par ordre_affichage dans l'API.
+    if (state.sortKey) {
+        rows.sort((a, b) => {
+            const comparison = String(getSortValue(a, state.sortKey))
+                .localeCompare(
+                    String(getSortValue(b, state.sortKey)),
+                    document.documentElement.lang || "fr",
+                    { numeric: true, sensitivity: "base" }
+                );
 
-        return state.sortDirection === "asc" ? comparison : -comparison;
-    });
+            return state.sortDirection === "asc" ? comparison : -comparison;
+        });
+    }
 
     if (state.rowsPerPage !== "all") {
 
@@ -257,9 +260,94 @@ function changeRowsPerPage(value) {
 
 }
 
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function openCollaboratorModal(collaborator) {
+    let dialog = document.getElementById("vb-collaborator-profile");
+
+    if (!dialog) {
+        dialog = document.createElement("dialog");
+        dialog.id = "vb-collaborator-profile";
+        dialog.className = "vb-collaborator-modal";
+        document.body.appendChild(dialog);
+
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) dialog.close();
+        });
+
+        dialog.addEventListener("click", event => {
+            if (event.target.closest("[data-modal-close]")) dialog.close();
+        });
+    }
+
+    const t = window.VECTOBOL_I18N?.t || (key => key);
+    const fullName = `${collaborator.nom ?? ""} ${collaborator.prenom ?? ""}`.trim();
+
+    const links = [];
+    if (collaborator.orcid) {
+        links.push(`<a href="${escapeHtml(collaborator.orcid)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("collaborator_orcid"))}</a>`);
+    }
+    if (collaborator.site_web) {
+        links.push(`<a href="${escapeHtml(collaborator.site_web)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("collaborator_website"))}</a>`);
+    }
+    if (collaborator.institution_url) {
+        links.push(`<a href="${escapeHtml(collaborator.institution_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("collaborator_institution_site"))}</a>`);
+    }
+
+    const photo = collaborator.photo
+        ? `<img class="vb-collaborator-modal-photo" src="${escapeHtml(collaborator.photo)}" alt="${escapeHtml(fullName)}">`
+        : "";
+
+    const institution = [collaborator.institution, collaborator.pays]
+        .filter(Boolean)
+        .map(escapeHtml)
+        .join(" — ");
+
+    dialog.innerHTML = `
+        <div class="vb-collaborator-modal-panel">
+            <button type="button" class="vb-collaborator-modal-close" data-modal-close aria-label="${escapeHtml(t("collaborator_close"))}">×</button>
+            <div class="vb-collaborator-modal-heading">
+                ${photo}
+                <div>
+                    <h2>${escapeHtml(fullName)}</h2>
+                    ${institution ? `<p class="vb-collaborator-modal-institution">${institution}</p>` : ""}
+                    ${collaborator.fonction ? `<p class="vb-collaborator-modal-function">${escapeHtml(collaborator.fonction)}</p>` : ""}
+                </div>
+            </div>
+            ${collaborator.description ? `<div class="vb-collaborator-modal-description">${collaborator.description}</div>` : ""}
+            ${links.length ? `<nav class="vb-collaborator-modal-links" aria-label="Links">${links.join(" <span aria-hidden='true'>·</span> ")}</nav>` : ""}
+        </div>
+    `;
+
+    if (!dialog.open) dialog.showModal();
+}
+
 function attachEvents() {
 
     container.addEventListener("click", event => {
+        const profileButton = event.target.closest("[data-profile-id]");
+
+        if (profileButton) {
+            const collaborator = state.collaborators.find(
+                item => String(item.id) === profileButton.dataset.profileId
+            );
+
+            if (collaborator && collaborator.profile_ready) {
+                openCollaboratorModal(collaborator);
+            }
+
+            return;
+        }
+
         const sortButton = event.target.closest("[data-sort]");
         if (!sortButton) return;
 
