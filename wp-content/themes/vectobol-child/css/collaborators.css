@@ -187,7 +187,7 @@
 
     width:100%;
 
-    min-width:700px;
+    min-width:760px;
 
     border-collapse:collapse;
 
@@ -293,7 +293,7 @@
 #vb-collaborators th:nth-child(1),
 #vb-collaborators td:nth-child(1){
 
-    width:24%;
+    width:22%;
 
     font-weight:600;
 
@@ -303,7 +303,7 @@
 #vb-collaborators th:nth-child(2),
 #vb-collaborators td:nth-child(2){
 
-    width:24%;
+    width:22%;
 
 }
 
@@ -321,12 +321,20 @@
 #vb-collaborators th:nth-child(4),
 #vb-collaborators td:nth-child(4){
 
-    width:40%;
+    width:32%;
 
 }
 
 
-#vb-collaborators td:last-child{
+#vb-collaborators th:nth-child(5),
+#vb-collaborators td:nth-child(5){
+    width:12%;
+    text-align:center;
+    white-space:nowrap;
+}
+
+
+#vb-collaborators td:nth-child(4){
 
     color:#555555;
 
@@ -543,6 +551,16 @@
 
 }
 
+/* Accès au profil depuis la colonne dédiée */
+.vb-collaborator-profile-cell { text-align:center; white-space:nowrap; }
+.vb-collaborator-profile-link, .vb-collaborator-profile-pending { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; line-height:1.35; }
+.vb-collaborator-profile-link { padding:2px 0; border:0; background:transparent; color:#245f5b; font:inherit; font-weight:600; cursor:pointer; }
+.vb-collaborator-profile-link:hover, .vb-collaborator-profile-link:focus-visible { color:#173f3c; text-decoration:underline; text-underline-offset:3px; }
+.vb-collaborator-profile-pending { color:#777; }
+.vb-profile-status-dot { display:inline-block; flex:0 0 9px; width:9px; height:9px; border-radius:50%; }
+.vb-profile-status-ready { background:#398653; }
+.vb-profile-status-pending { background:#a7ada9; }
+
 /* ==========================================================
    PROFIL COLLABORATEUR — MODALE
 ========================================================== */
@@ -567,8 +585,8 @@
 }
 
 .vb-collaborator-modal {
-    width: min(760px, calc(100% - 32px));
-    max-width: 760px;
+    width: min(680px, calc(100% - 32px));
+    max-width: 680px;
     max-height: min(85vh, 900px);
     padding: 0;
     border: 0;
