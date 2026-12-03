@@ -11,7 +11,7 @@ function escapeHtml(value) {
 export function createTable(
     container,
     collaborators,
-    sortKey = "nom",
+    sortKey = null,
     sortDirection = "asc"
 ) {
     const t =
@@ -66,7 +66,11 @@ export function createTable(
     collaborators.forEach(c => {
         html += `
             <tr>
-                <td>${escapeHtml(`${c.nom ?? ""} ${c.prenom ?? ""}`.trim())}</td>
+                <td>
+                    ${c.profile_ready
+                        ? `<button type="button" class="vb-collaborator-name" data-profile-id="${escapeHtml(c.id)}">${escapeHtml(`${c.nom ?? ""} ${c.prenom ?? ""}`.trim())}</button>`
+                        : escapeHtml(`${c.nom ?? ""} ${c.prenom ?? ""}`.trim())}
+                </td>
                 <td>${escapeHtml(c.institution)}</td>
                 <td>${escapeHtml(c.pays)}</td>
                 <td>${escapeHtml(formatRoles(c.roles))}</td>
