@@ -18,6 +18,12 @@ export async function loadCollaborators() {
         );
     }
 
-    return await response.json();
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+        throw new Error("Invalid collaborators response format");
+    }
+
+    return data;
 
 }
