@@ -490,21 +490,16 @@ async function init() {
 
 
 
-    state.collaborators =
-        await loadCollaborators();
+    try {
+        state.collaborators = await loadCollaborators();
+        state.filtered = state.collaborators;
 
-
-
-    state.filtered =
-        state.collaborators;
-
-
-
-    render();
-
-
-
-    attachEvents();
+        render();
+        attachEvents();
+    } catch (error) {
+        console.error("VECTOBOL collaborators: loading failed.", error);
+        container.textContent = t("collaborators_load_error");
+    }
 
 
 }
