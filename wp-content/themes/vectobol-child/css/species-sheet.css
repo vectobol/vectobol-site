@@ -509,3 +509,57 @@ body.vb-lightbox-open {
 .vb-media-lightbox-image {
   cursor: inherit !important;
 }
+
+
+/* =========================================================
+   LEGACY DYNAMIC SPECIES HEADER / META / MAP
+   Styles for renderTitle.js, renderMeta.js and the legacy map.
+========================================================= */
+
+.vb-header {
+  text-align: center;
+  margin: 25px 0 35px;
+}
+
+#vb-header h1,
+#vb-header h2,
+#vb-header div {
+  margin-top: 0;
+}
+
+.vb-name {
+  color: #fffcfc;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+}
+
+.vb-author {
+  color: #fffcfc;
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.vb-taxo {
+  color: #fffcfc;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  margin: 6px 0 0;
+}
+
+.vb-meta-line {
+  display: inline-block;
+  margin-right: 14px;
+}
+
+#vb-map {
+  height: 400px;
+  width: 100%;
+}
+
+.vb-map-container {
+  height: 100%;
+}
