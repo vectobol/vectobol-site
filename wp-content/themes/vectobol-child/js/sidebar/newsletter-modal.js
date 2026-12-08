@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function isEmail(v) {
-    return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v || "");
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || "");
   }
 
   function setError(msg) {
