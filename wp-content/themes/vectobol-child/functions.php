@@ -693,10 +693,22 @@ add_action('rest_api_init', function () {
 function vb_newsletter_subscribe($request) {
 
     $params = $request->get_json_params();
-    $email = isset($params['email']) ? sanitize_email($params['email']) : '';
+
+    $email = isset($params['email'])
+        ? sanitize_email($params['email'])
+        : '';
+
     $lang = isset($params['lang'])
-        ? strtoupper(sanitize_text_field($params['lang']))
-        : 'FR';
+        ? strtolower(sanitize_text_field($params['lang']))
+        : 'fr';
+
+    // Les seules langues autorisées correspondent aux formulaires VECTOBOL.
+    if (!in_array($lang, ['fr', 'en', 'es'], true)) {
+        $lang = 'fr';
+    }
+
+    // Le consentement doit être explicitement transmis et valoir true.
+    $consent = isset($params['consent']) && $params['consent'] === true;
 
     if (!$email || !is_email($email)) {
         return new WP_REST_Response([
@@ -705,65 +717,90 @@ function vb_newsletter_subscribe($request) {
         ], 400);
     }
 
-    // 🔑 BREVO API KEY (à sécurisée via wp-config.php)
-    
-    $api_key = defined('BREVO_API_KEY') ? BREVO_API_KEY : '';
-    if (empty($api_key)) {
+    if (!$consent) {
         return new WP_REST_Response([
             'status' => 'error',
-            'code' => 'missing_api_key'
+            'code' => 'consent_required'
+        ], 400);
+    }
+
+    // Clé API conservée dans wp-config.php, jamais exposée au navigateur.
+    $api_key = defined('BREVO_API_KEY') ? BREVO_API_KEY : '';
+
+    if (empty($api_key)) {
+        error_log('VECTOBOL newsletter: BREVO_API_KEY is not configured.');
+        return new WP_REST_Response([
+            'status' => 'error',
+            'code' => 'configuration_error'
         ], 500);
     }
 
-    $response = wp_remote_post('https://api.brevo.com/v3/contacts', [
-        'headers' => [
-            'Content-Type' => 'application/json',
-            'api-key' => $api_key
-        ],
-        'body' => json_encode([
-            'email' => $email,
+    // URL de retour après confirmation DOI.
+    // Peut être surchargée dans wp-config.php avec BREVO_DOI_REDIRECT_URL.
+    $redirect_url = defined('BREVO_DOI_REDIRECT_URL')
+        ? BREVO_DOI_REDIRECT_URL
+        : home_url('/');
 
-            'listIds' => [7], // ⚠️ ID liste Brevo à adapter
+    if (!wp_http_validate_url($redirect_url)) {
+        error_log('VECTOBOL newsletter: invalid BREVO_DOI_REDIRECT_URL.');
+        return new WP_REST_Response([
+            'status' => 'error',
+            'code' => 'configuration_error'
+        ], 500);
+    }
 
-            'attributes' => [
-                'LANG' => $lang
+    $payload = [
+        'email' => $email,
+        'includeListIds' => [7],
+        'templateId' => 4,
+        'redirectionUrl' => $redirect_url,
+        'attributes' => [
+            'LANG' => $lang
+        ]
+    ];
+
+    $response = wp_remote_post(
+        'https://api.brevo.com/v3/contacts/doubleOptinConfirmation',
+        [
+            'timeout' => 15,
+            'headers' => [
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+                'api-key' => $api_key
             ],
-
-            'updateEnabled' => true
-        ])
-    ]);
+            'body' => wp_json_encode($payload)
+        ]
+    );
 
     if (is_wp_error($response)) {
+        error_log('VECTOBOL newsletter: Brevo request failed: ' . $response->get_error_message());
         return new WP_REST_Response([
             'status' => 'error',
             'code' => 'brevo_fail'
-        ], 500);
+        ], 502);
     }
 
-    $code = wp_remote_retrieve_response_code($response);
+    $code = (int) wp_remote_retrieve_response_code($response);
 
+    // Brevo répond 201 pour un nouveau contact et 204 pour un contact mis à jour.
     if ($code === 201 || $code === 204) {
         return new WP_REST_Response([
             'status' => 'success',
-            'code' => 'subscribed'
+            'code' => 'confirmation_pending'
         ], 200);
     }
 
-    $body = json_decode(wp_remote_retrieve_body($response), true);
-
-    // déjà inscrit
-    if (!empty($body['code']) && $body['code'] === 'duplicate_parameter') {
-        return new WP_REST_Response([
-            'status' => 'error',
-            'code' => 'already'
-        ], 409);
-    }
+    // Détails conservés uniquement dans le journal serveur, jamais renvoyés au public.
+    $brevo_body = wp_remote_retrieve_body($response);
+    error_log(
+        'VECTOBOL newsletter: Brevo returned HTTP ' . $code .
+        '; response: ' . substr(wp_strip_all_tags($brevo_body), 0, 1000)
+    );
 
     return new WP_REST_Response([
         'status' => 'error',
-        'code' => 'brevo_error',
-        'details' => $body
-    ], 500);
+        'code' => 'brevo_error'
+    ], 502);
 }
 
 /* =========================================================
