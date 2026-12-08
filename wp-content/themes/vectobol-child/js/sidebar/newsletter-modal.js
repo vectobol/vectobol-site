@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const form = document.getElementById("nlForm");
   const email = document.getElementById("nlEmail");
+  const consent = document.getElementById("nlConsent");
 
   const errorBox = document.getElementById("nlError");
   const statusBox = document.getElementById("nlStatus");
@@ -92,6 +93,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (!consent?.checked) {
+      setError(t("newsletter_consent_required"));
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = "...";
 
@@ -104,7 +110,8 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         body: JSON.stringify({
             email: value,
-            lang: window.VECTOBOL_I18N?.getLang?.() || "fr"
+          lang: window.VECTOBOL_I18N?.getLang?.() || "fr",
+          consent: consent.checked
         })
       });
 
