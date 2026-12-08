@@ -51,11 +51,13 @@ const labels = {
       newsletter_title: "Inscription au Bulletin VECTOBOL",
       newsletter_text: "Recevez les mises à jour scientifiques du projet VECTOBOL. Veuillez renseigner votre adresse électronique pour vous inscrire.",
       newsletter_email: "Votre adresse électronique",
+      newsletter_consent: "J'accepte de recevoir par courrier électronique la newsletter scientifique de VECTOBOL (actualités, publications et ressources scientifiques). Je pourrai me désinscrire à tout moment. J'ai pris connaissance de la politique de confidentialité et des mentions légales.",
+      newsletter_consent_required: "Veuillez cocher la case de consentement pour vous inscrire.",
       newsletter_button: "S'inscrire",
 
       newsletter_empty: "Vous devez renseigner ce champ.",
       newsletter_invalid: "Format email invalide.",
-      newsletter_success: "Votre inscription a bien été prise en compte. Vous allez recevoir un mail de confirmation dans quelques minutes",
+      newsletter_success: "Votre demande a bien été prise en compte. Consultez votre courrier électronique et cliquez sur le lien de confirmation pour finaliser votre inscription.",
       newsletter_error: "Erreur lors de l'inscription.",
       newsletter_already: "Déjà inscrit.",
 
@@ -158,12 +160,14 @@ const labels = {
       newsletter_title: "VECTOBOL Newsletter subscription",
       newsletter_text: "Get scientific updates from the VECTOBOL project. Please enter your email address to sign up.",
       newsletter_email: "Your email",
+      newsletter_consent: "I agree to receive the VECTOBOL scientific newsletter by email (news, publications and scientific resources). I can unsubscribe at any time. I have read the Privacy Policy and the Legal Notice.",
+      newsletter_consent_required: "Please tick the consent box to subscribe.",
       newsletter_button: "Subscribe",
       newsletter_loading: "Sending...",
 
       newsletter_empty: "This field is required.",
       newsletter_invalid: "Invalid email format.",
-      newsletter_success: "Your registration has been successfully processed. You will receive a confirmation email in a few minutes",
+      newsletter_success: "Your request has been received. Check your email and click the confirmation link to complete your subscription.",
       newsletter_error: "Subscription error.",
       newsletter_already: "Already subscribed.",
 
@@ -266,12 +270,14 @@ const labels = {
       newsletter_title: "Suscripción al boletín de VECTOBOL",
       newsletter_text: "Recibe las actualizaciones científicas del proyecto VECTOBOL. Ingresa tu correo electrónico para registrarte.",
       newsletter_email: "Tu correo electrónico",
+      newsletter_consent: "Acepto recibir por correo electrónico el boletín científico de VECTOBOL (noticias, publicaciones y recursos científicos). Podré darme de baja en cualquier momento. He leído la política de privacidad y los avisos legales.",
+      newsletter_consent_required: "Marque la casilla de consentimiento para suscribirse.",
       newsletter_button: "Suscribirse",
       newsletter_loading: "Enviando...",
 
       newsletter_empty: "Campo obligatorio.",
       newsletter_invalid: "Correo inválido.",
-      newsletter_success: "Su inscripción se ha registrado correctamente. Recibirás un correo electrónico de confirmación en unos minutos",
+      newsletter_success: "Hemos recibido su solicitud. Revise su correo electrónico y haga clic en el enlace de confirmación para completar la suscripción.",
       newsletter_error: "Error de suscripción.",
       newsletter_already: "Ya inscrito.",
 
