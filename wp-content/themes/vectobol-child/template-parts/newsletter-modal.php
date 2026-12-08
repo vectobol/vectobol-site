@@ -19,6 +19,17 @@
         required
       />
 
+      <label class="nl-consent">
+        <input
+          id="nlConsent"
+          type="checkbox"
+          name="newsletter_consent"
+          value="1"
+          required
+        />
+        <span data-i18n="newsletter_consent"></span>
+      </label>
+
       <div id="nlError" class="nl-error"></div>
 
       <button
