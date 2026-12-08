@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("nlForm");
   const email = document.getElementById("nlEmail");
   const consent = document.getElementById("nlConsent");
+  const consentLabel = consent?.closest(".nl-consent");
 
   const errorBox = document.getElementById("nlError");
   const statusBox = document.getElementById("nlStatus");
@@ -24,45 +25,40 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.style.display = "none";
   }
 
-
-  function resetModal() { 
+  function resetModal() {
     modal.classList.remove("nl-success");
-    form?.reset(); 
-    if (errorBox) errorBox.textContent = ""; 
-    if (statusBox) statusBox.textContent = ""; 
-      submitBtn.style.display = "block";
-      submitBtn.disabled = false;
-      email.style.display = "block";
-      submitBtn.textContent = t("newsletter_button");
-        }
+    form?.reset();
 
+    if (errorBox) errorBox.textContent = "";
+    if (statusBox) statusBox.textContent = "";
 
+    submitBtn.style.display = "block";
+    submitBtn.disabled = false;
+    email.style.display = "block";
+    if (consentLabel) consentLabel.style.display = "";
+    submitBtn.textContent = t("newsletter_button");
+  }
 
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    resetModal();
+    openModal();
+  });
 
+  closeBtn?.addEventListener("click", () => {
+    resetModal();
+    closeModal();
+  });
 
-    openBtn.addEventListener("click", (e) => { 
-      e.preventDefault(); 
-      resetModal(); 
-      openModal(); 
-    }); 
-
-      closeBtn?.addEventListener("click", () => { 
-        resetModal(); 
-        closeModal(); 
-      });
-
-
-
-
-  window.addEventListener("click", (e) => { 
-    if (e.target === modal) { 
-      resetModal(); 
-      closeModal(); 
-    } 
+  window.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      resetModal();
+      closeModal();
+    }
   });
 
   function isEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || "");
+    return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v || "");
   }
 
   function setError(msg) {
@@ -102,14 +98,13 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.textContent = "...";
 
     try {
-
       const res = await fetch("/wp-json/newsletter/v1/subscribe", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            email: value,
+          email: value,
           lang: window.VECTOBOL_I18N?.getLang?.() || "fr",
           consent: consent.checked
         })
@@ -123,7 +118,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (data?.status === "success") {
-
         setStatus(t("newsletter_success"));
         modal.classList.add("nl-success");
         form.reset();
@@ -131,15 +125,12 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.style.display = "none";
         submitBtn.disabled = true;
         email.style.display = "none";
-
-      } 
-      else if (data?.code === "already") {
+        if (consentLabel) consentLabel.style.display = "none";
+      } else if (data?.code === "already") {
         setError(t("newsletter_already"));
-      }
-      else if (data?.code === "invalid") {
+      } else if (data?.code === "invalid") {
         setError(t("newsletter_invalid"));
-      }
-      else {
+      } else {
         setError(t("newsletter_error"));
       }
 
