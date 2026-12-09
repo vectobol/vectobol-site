@@ -93,6 +93,28 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 
+/* =========================================================
+   CSS COMMUN — PAGES GUTENBERG
+   Titres de page et sommaires manuels.
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin()) return;
+
+    $pages_css_path = get_stylesheet_directory() . '/css/pages.css';
+
+    if (file_exists($pages_css_path)) {
+        wp_enqueue_style(
+            'vectobol-pages',
+            get_stylesheet_directory_uri() . '/css/pages.css',
+            ['vectobol-child-style'],
+            filemtime($pages_css_path)
+        );
+    }
+
+});
+
+
 add_action('wp_enqueue_scripts', function () {
 
     if (!vb_is_list_page()) return;
