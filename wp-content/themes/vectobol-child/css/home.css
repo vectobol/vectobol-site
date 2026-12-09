@@ -1,0 +1,292 @@
+/* =========================================================
+   VECTOBOL — PAGE D'ACCUEIL
+   CSS commun FR / EN / ES
+   Les règles sont limitées aux pages portant .vb-home-page.
+========================================================= */
+
+/* ---------------------------------------------------------
+   1. BANNIÈRE INTRODUCTIVE
+--------------------------------------------------------- */
+
+body:has(.vb-home-page) .vb-home-hero-content {
+    transform: translateY(35px);
+}
+
+body:has(.vb-home-page) .vb-home-hero-description {
+    max-width: 700px;
+}
+
+@media (max-width: 767px) {
+    body:has(.vb-home-page) .vb-home-hero-description {
+        max-width: 650px;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    body:has(.vb-home-page) .vb-home-hero-title {
+        font-size: 2.2rem;
+        white-space: nowrap;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   2. CARTES ESPÈCES ET CARTOGRAPHIE
+--------------------------------------------------------- */
+
+body:has(.vb-home-page) .vb-home-columns {
+    gap: 24px;
+    margin-top: 36px;
+}
+
+body:has(.vb-home-page) .vb-home-columns > .wp-block-column {
+    background-color: #F1F4F3;
+    border: 1px solid #DCE5E2;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   3. RESSOURCES SCIENTIFIQUES — GRILLE SECONDAIRE 2 × 2
+--------------------------------------------------------- */
+
+/* Rangées : largeur et centrage */
+
+body:has(.vb-home-page) .vb-home-resources-row {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    column-gap: 28px;
+    row-gap: 24px;
+}
+
+body:has(.vb-home-page) .vb-home-resources-row-2 {
+    margin-top: 30px !important;
+}
+
+/* Cartes */
+
+body:has(.vb-home-page) .vb-home-resource-card {
+    background-color: #F1F4F3;
+    border: 1px solid #DCE5E2;
+    border-radius: 10px;
+    padding: 16px;
+    box-sizing: border-box;
+    height: 100%;
+    text-align: center;
+}
+
+/* Logos */
+
+body:has(.vb-home-page) .vb-home-resource-card .wp-block-image {
+    width: 100% !important;
+    height: 110px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px !important;
+}
+
+body:has(.vb-home-page) .vb-home-resource-card .wp-block-image img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100px !important;
+    object-fit: contain !important;
+    display: block;
+}
+
+/* Titres */
+
+body:has(.vb-home-page) .vb-home-resource-card h3 {
+    font-size: 1.4rem;
+    line-height: 1.35;
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+/* Descriptions */
+
+body:has(.vb-home-page) .vb-home-resource-card p {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+/* Boutons */
+
+body:has(.vb-home-page) .vb-home-resource-card .wp-block-buttons {
+    justify-content: center;
+}
+
+body:has(.vb-home-page) .vb-home-resource-card .wp-block-button__link {
+    background-color: #174A63;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    padding: 10px 18px;
+}
+
+/* Titre de la section */
+
+body:has(.vb-home-page) .vb-home-resources-title {
+    margin-top: 55px;
+    margin-bottom: 28px;
+    line-height: 1.3;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 767px) {
+    body:has(.vb-home-page) .vb-home-resources-row {
+        column-gap: 16px;
+    }
+
+    body:has(.vb-home-page) .vb-home-resources-row-2 {
+        margin-top: 20px !important;
+    }
+
+    body:has(.vb-home-page) .vb-home-resource-card {
+        padding: 12px;
+    }
+
+    body:has(.vb-home-page) .vb-home-resource-card img {
+        height: 80px;
+    }
+
+    body:has(.vb-home-page) .vb-home-resource-card h3 {
+        font-size: 1.15rem;
+    }
+
+    body:has(.vb-home-page) .vb-home-resource-card p {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   4. PRÉSENTATION INTRODUCTIVE
+--------------------------------------------------------- */
+
+body:has(.vb-home-page) .vb-home-introduction {
+    max-width: 1050px;
+    margin: 30px auto 10px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+body:has(.vb-home-page) .vb-home-introduction h2 {
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+body:has(.vb-home-page) .vb-home-introduction p {
+    font-size: 1.5rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   5. TABLEAU DE BORD CHIFFRÉ
+--------------------------------------------------------- */
+
+body:has(.vb-home-page) .vb-home-dashboard {
+    max-width: 1100px;
+    margin: 55px auto 45px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Grille des quatre indicateurs */
+
+body:has(.vb-home-page) .vb-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+/* Chaque indicateur */
+
+body:has(.vb-home-page) .vb-dashboard-item {
+    background-color: #F1F4F3;
+    border: 1px solid #DCE5E2;
+    border-radius: 10px;
+    padding: 25px 14px;
+    text-align: center;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Valeurs numériques */
+
+body:has(.vb-home-page) .vb-dashboard-value {
+    color: #174A63;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Date */
+
+body:has(.vb-home-page) .vb-dashboard-date {
+    font-size: 1.35rem;
+    line-height: 1.4;
+}
+
+/* Libellés */
+
+body:has(.vb-home-page) .vb-dashboard-label {
+    color: #40545D;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* Adaptation tablette et mobile */
+
+@media (max-width: 767px) {
+    body:has(.vb-home-page) .vb-dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    body:has(.vb-home-page) .vb-dashboard-value {
+        font-size: 2rem;
+    }
+
+    body:has(.vb-home-page) .vb-dashboard-date {
+        font-size: 1.15rem;
+    }
+
+    body:has(.vb-home-page) .vb-dashboard-label {
+        font-size: 0.95rem;
+    }
+
+    body:has(.vb-home-page) .vb-dashboard-item {
+        padding: 20px 10px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   6. PARAGRAPHES « EN SAVOIR PLUS »
+--------------------------------------------------------- */
+
+body:has(.vb-home-page) .vb-home-more p {
+    margin-bottom: 1.2em;
+    line-height: 1.65;
+}
+
+body:has(.vb-home-page) .vb-home-more p:last-child {
+    margin-bottom: 0;
+}
