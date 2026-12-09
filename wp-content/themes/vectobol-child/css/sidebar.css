@@ -403,3 +403,12 @@
         margin: 0;
     }
 }
+
+/* Espacement entre le champ e-mail et le consentement */
+.nl-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
