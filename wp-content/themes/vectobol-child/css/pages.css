@@ -1,0 +1,92 @@
+/* =========================================================
+   VECTOBOL — STYLES COMMUNS DES PAGES GUTENBERG
+   Titres de page et sommaires manuels
+========================================================= */
+
+/* ---------------------------------------------------------
+   EN-TÊTE DE PAGE
+   Classe appliquée au bloc Groupe contenant le H1 et le H2.
+--------------------------------------------------------- */
+
+.vb-page-header {
+    margin-bottom: 28px;
+}
+
+.vb-page-header h1 {
+    color: #315f57;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 0 0 14px;
+}
+
+.vb-page-header h2 {
+    color: #687875;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* ---------------------------------------------------------
+   SOMMAIRE MANUEL GUTENBERG
+   La marge supérieure est nulle : l'espacement est géré
+   par la marge inférieure de .vb-page-header.
+--------------------------------------------------------- */
+
+.vb-sommaire {
+    background: #f5f7f8;
+    border: 1px solid #dce3e7;
+    border-left: 4px solid #52788a;
+    border-radius: 8px;
+    padding: 18px 26px;
+    margin: 0 0 32px;
+}
+
+.vb-sommaire h2,
+.vb-sommaire h3 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #315d70;
+}
+
+.vb-sommaire ul {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 0.88em;
+    line-height: 1.8;
+}
+
+.vb-sommaire a {
+    color: #315d70;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.vb-sommaire a:hover {
+    color: #173b4b;
+    text-decoration: underline;
+}
+
+.vb-sommaire li {
+    padding: 2px 0;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+    .vb-page-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .vb-page-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .vb-sommaire {
+        padding: 15px 18px;
+    }
+}
