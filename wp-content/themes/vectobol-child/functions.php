@@ -94,6 +94,28 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CSS — PAGE D'ACCUEIL
+   Les sélecteurs de home.css sont limités à .vb-home-page.
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin()) return;
+
+    $home_css_path = get_stylesheet_directory() . '/css/home.css';
+
+    if (file_exists($home_css_path)) {
+        wp_enqueue_style(
+            'vectobol-home',
+            get_stylesheet_directory_uri() . '/css/home.css',
+            ['vectobol-child-style'],
+            filemtime($home_css_path)
+        );
+    }
+
+});
+
+
+/* =========================================================
    CSS COMMUN — PAGES GUTENBERG
    Titres de page et sommaires manuels.
 ========================================================= */
