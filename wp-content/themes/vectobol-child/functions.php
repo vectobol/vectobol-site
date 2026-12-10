@@ -309,6 +309,48 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CONTACT — VALIDATION VISUELLE DES FORMULAIRES FORMINATOR
+   Chargement uniquement sur les pages contenant un formulaire.
+========================================================= */
+
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin() || !is_singular('page')) {
+        return;
+    }
+
+    $post = get_post(get_queried_object_id());
+
+    if (!$post) {
+        return;
+    }
+
+    $has_contact_form =
+        stripos($post->post_content, 'forminator') !== false ||
+        strpos($post->post_content, '6973') !== false ||
+        strpos($post->post_content, '7013') !== false ||
+        strpos($post->post_content, '7018') !== false;
+
+    if (!$has_contact_form) {
+        return;
+    }
+
+    $js_path = get_stylesheet_directory() . '/js/contact-form-validation.js';
+
+    if (file_exists($js_path)) {
+        wp_enqueue_script(
+            'vectobol-contact-form-validation',
+            get_stylesheet_directory_uri() . '/js/contact-form-validation.js',
+            [],
+            filemtime($js_path),
+            true
+        );
+    }
+
+});
+
+
+/* =========================================================
    CONTACT — INITIALISATION DE LA CARTE LEMUMSS
 ========================================================= */
 
