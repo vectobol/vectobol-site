@@ -94,6 +94,34 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CSS — PAGE PARTENAIRES
+   Chargement uniquement si le contenu de la page utilise .vb-partners-page.
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin() || !is_singular('page')) return;
+
+    $post = get_post(get_queried_object_id());
+
+    if (!$post || strpos($post->post_content, 'vb-partners-page') === false) {
+        return;
+    }
+
+    $partners_css_path = get_stylesheet_directory() . '/css/partners.css';
+
+    if (file_exists($partners_css_path)) {
+        wp_enqueue_style(
+            'vectobol-partners',
+            get_stylesheet_directory_uri() . '/css/partners.css',
+            ['vectobol-child-style'],
+            filemtime($partners_css_path)
+        );
+    }
+
+});
+
+
+/* =========================================================
    CSS — PAGE D'ACCUEIL
    Les sélecteurs de home.css sont limités à .vb-home-page.
 ========================================================= */
