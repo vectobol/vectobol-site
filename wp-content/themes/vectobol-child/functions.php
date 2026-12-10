@@ -118,6 +118,30 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CSS — ARTICLES INDIVIDUELS
+   Mise en page dédiée aux articles du blog uniquement.
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin() || !is_singular('post')) {
+        return;
+    }
+
+    $single_post_css_path = get_stylesheet_directory() . '/css/single-post.css';
+
+    if (file_exists($single_post_css_path)) {
+        wp_enqueue_style(
+            'vectobol-single-post',
+            get_stylesheet_directory_uri() . '/css/single-post.css',
+            ['vectobol-child-style'],
+            filemtime($single_post_css_path)
+        );
+    }
+
+});
+
+
+/* =========================================================
    CSS — PAGE PARTENAIRES
    Chargement uniquement si le contenu de la page utilise .vb-partners-page.
 ========================================================= */
