@@ -94,6 +94,30 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CSS — ARCHIVES DU BLOG
+   Grille des articles (page Blog et archives de catégories).
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin() || !(is_home() || is_archive())) {
+        return;
+    }
+
+    $blog_css_path = get_stylesheet_directory() . '/css/blog.css';
+
+    if (file_exists($blog_css_path)) {
+        wp_enqueue_style(
+            'vectobol-blog',
+            get_stylesheet_directory_uri() . '/css/blog.css',
+            ['vectobol-child-style'],
+            filemtime($blog_css_path)
+        );
+    }
+
+});
+
+
+/* =========================================================
    CSS — PAGE PARTENAIRES
    Chargement uniquement si le contenu de la page utilise .vb-partners-page.
 ========================================================= */
