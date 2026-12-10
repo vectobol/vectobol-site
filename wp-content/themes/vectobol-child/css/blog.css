@@ -1,0 +1,15 @@
+/* =========================================================
+   BLOG — CARTES DE LA GRILLE
+   Chargement sur les archives d’articles uniquement.
+========================================================= */
+
+#blog-entries.blog-grid .blog-entry-inner {
+    background-color: #F1F4F3;
+    overflow: hidden;
+    border-radius: 0 0 8px 8px;
+}
+
+/* L’image reste sur fond blanc et conserve sa présentation actuelle. */
+#blog-entries.blog-grid .blog-entry-inner > .thumbnail {
+    background-color: #FFFFFF;
+}
