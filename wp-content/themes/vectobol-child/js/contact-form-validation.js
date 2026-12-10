@@ -85,6 +85,9 @@
 
         form.dataset.vbValidationInitialised = 'true';
 
+        // Évite tout état vert hérité avant que les champs aient été rendus.
+        form.classList.remove('vb-form-ready');
+
         const refresh = () => {
             // Laisse Forminator actualiser d'abord ses champs conditionnels.
             window.setTimeout(() => updateButtonState(form), 0);
@@ -96,14 +99,24 @@
             window.setTimeout(() => updateButtonState(form), 0);
         });
 
-        updateButtonState(form);
+        // Attend que le navigateur ait affiché le formulaire avant
+        // d'utiliser getClientRects() pour évaluer la visibilité des champs.
+        window.setTimeout(() => updateButtonState(form), 150);
     }
 
     function initialiseContactForms() {
         formIds.forEach((id) => {
             const form = document.getElementById(id);
 
-            if (form) {
+            if (!form) {
+                return;
+            }
+
+            if (form.dataset.vbValidationInitialised === 'true') {
+                // Réévalue aussi les formulaires déjà initialisés lorsque
+                // Forminator termine ou modifie leur rendu.
+                updateButtonState(form);
+            } else {
                 initialiseForm(form);
             }
         });
