@@ -79,23 +79,32 @@
 
 /* =========================================================
    BOUTONS DE SOUMISSION FORMINATOR
+   Gris tant que les champs obligatoires ne sont pas valides.
+   Vert lorsque le formulaire est prêt à être soumis.
 ========================================================= */
 
 #forminator-module-6973 .forminator-button-submit,
 #forminator-module-7013 .forminator-button-submit,
 #forminator-module-7018 .forminator-button-submit {
-    background-color: #315F57 !important;
+    background-color: #8b918f !important;
     color: #FFFFFF !important;
-    border: 1px solid #315F57 !important;
+    border: 1px solid #8b918f !important;
     border-radius: 6px !important;
     padding: 12px 28px !important;
     font-weight: 600 !important;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-#forminator-module-6973 .forminator-button-submit:hover,
-#forminator-module-7013 .forminator-button-submit:hover,
-#forminator-module-7018 .forminator-button-submit:hover {
+#forminator-module-6973.vb-form-ready .forminator-button-submit,
+#forminator-module-7013.vb-form-ready .forminator-button-submit,
+#forminator-module-7018.vb-form-ready .forminator-button-submit {
+    background-color: #315F57 !important;
+    border-color: #315F57 !important;
+}
+
+#forminator-module-6973.vb-form-ready .forminator-button-submit:hover,
+#forminator-module-7013.vb-form-ready .forminator-button-submit:hover,
+#forminator-module-7018.vb-form-ready .forminator-button-submit:hover {
     background-color: #244A43 !important;
     border-color: #244A43 !important;
     color: #FFFFFF !important;
