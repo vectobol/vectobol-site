@@ -16,5 +16,5 @@
 
 /* Hauteur homogène des titres : espace réservé pour trois lignes. */
 #blog-entries.blog-grid .blog-entry-header {
-    min-height: 6em;
+    min-height: 130px;
 }
