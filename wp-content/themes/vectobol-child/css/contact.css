@@ -81,9 +81,9 @@
    BOUTONS DE SOUMISSION FORMINATOR
 ========================================================= */
 
-#forminator-module-6973 .vb-submit-button,
-#forminator-module-7013 .vb-submit-button,
-#forminator-module-7018 .vb-submit-button {
+#forminator-module-6973 .forminator-button-submit,
+#forminator-module-7013 .forminator-button-submit,
+#forminator-module-7018 .forminator-button-submit {
     background-color: #315F57 !important;
     color: #FFFFFF !important;
     border: 1px solid #315F57 !important;
@@ -93,9 +93,9 @@
     transition: background-color 0.2s ease;
 }
 
-#forminator-module-6973 .vb-submit-button:hover,
-#forminator-module-7013 .vb-submit-button:hover,
-#forminator-module-7018 .vb-submit-button:hover {
+#forminator-module-6973 .forminator-button-submit:hover,
+#forminator-module-7013 .forminator-button-submit:hover,
+#forminator-module-7018 .forminator-button-submit:hover {
     background-color: #244A43 !important;
     border-color: #244A43 !important;
     color: #FFFFFF !important;
