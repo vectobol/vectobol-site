@@ -22,6 +22,17 @@ body.single-post #main article[id^="post-"] > .thumbnail img.wp-post-image {
     height: auto;
 }
 
+
+/*
+ * Le contenu doit partager le contexte de mise en page
+ * de l'image flottante : le texte peut ainsi s'écouler
+ * à droite de l'image, puis reprendre toute la largeur.
+ */
+body.single-post #main article[id^="post-"] > .entry-content {
+    text-align: left;
+    overflow: visible;
+}
+
 /* La navigation et les articles associés restent sous le contenu. */
 body.single-post #main article[id^="post-"] > .post-navigation,
 body.single-post #main article[id^="post-"] > #related-posts {
