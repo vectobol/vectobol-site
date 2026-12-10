@@ -92,7 +92,7 @@
     border-radius: 6px !important;
     padding: 12px 28px !important;
     font-weight: 600 !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
 }
 
 #forminator-module-6973.vb-form-ready .forminator-button-submit,
@@ -108,4 +108,13 @@
     background-color: #244A43 !important;
     border-color: #244A43 !important;
     color: #FFFFFF !important;
+}
+
+/* Retour visuel lors d'un appui tactile ou d'un clic */
+#forminator-module-6973.vb-form-ready .forminator-button-submit:active,
+#forminator-module-7013.vb-form-ready .forminator-button-submit:active,
+#forminator-module-7018.vb-form-ready .forminator-button-submit:active {
+    background-color: #244A43 !important;
+    border-color: #244A43 !important;
+    transform: translateY(1px);
 }
