@@ -1,0 +1,39 @@
+/* =========================================================
+   ARTICLES INDIVIDUELS — MISE EN PAGE
+   Chargement uniquement sur les articles WordPress.
+========================================================= */
+
+/*
+ * Image mise en avant à gauche.
+ * Le texte de .entry-content s'écoule à droite,
+ * puis reprend toute la largeur sous l'image.
+ */
+body.single-post #main article[id^="post-"] > .thumbnail {
+    float: left;
+    width: 38%;
+    max-width: 395px;
+    margin: 0 28px 20px 0;
+    box-sizing: border-box;
+}
+
+body.single-post #main article[id^="post-"] > .thumbnail img.wp-post-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* La navigation et les articles associés restent sous le contenu. */
+body.single-post #main article[id^="post-"] > .post-navigation,
+body.single-post #main article[id^="post-"] > #related-posts {
+    clear: both;
+}
+
+/* Sur téléphone, l'image revient au-dessus du texte. */
+@media (max-width: 767px) {
+    body.single-post #main article[id^="post-"] > .thumbnail {
+        float: none;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 24px;
+    }
+}
