@@ -3,10 +3,17 @@
    Chargement uniquement sur les articles WordPress.
 ========================================================= */
 
+/* Conteneur général : largeur et centrage de l'article. */
+body.single-post #main article[id^="post-"] {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /*
  * Image mise en avant à gauche.
- * Le texte de .entry-content s'écoule à droite,
- * puis reprend toute la largeur sous l'image.
+ * Le texte s'écoule à droite, puis reprend toute la largeur
+ * sous l'image.
  */
 body.single-post #main article[id^="post-"] > .thumbnail {
     float: left;
@@ -22,15 +29,26 @@ body.single-post #main article[id^="post-"] > .thumbnail img.wp-post-image {
     height: auto;
 }
 
+/*
+ * OceanWP limite par défaut les paragraphes à 700 px
+ * avec content-max-width. Cette règle neutralise cette limite.
+ */
+body.single-post.content-max-width #main article[id^="post-"] > .entry-content p {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
 
 /*
- * Le contenu doit partager le contexte de mise en page
- * de l'image flottante : le texte peut ainsi s'écouler
- * à droite de l'image, puis reprendre toute la largeur.
+ * Justification et césure automatique.
+ * La césure dépend également de la langue déclarée dans le HTML.
  */
 body.single-post #main article[id^="post-"] > .entry-content {
-    text-align: left;
+    text-align: justify;
     overflow: visible;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    hyphens: auto;
 }
 
 /* La navigation et les articles associés restent sous le contenu. */
