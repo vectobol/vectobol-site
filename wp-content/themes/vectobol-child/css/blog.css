@@ -13,3 +13,8 @@
 #blog-entries.blog-grid .blog-entry-inner > .thumbnail {
     background-color: #FFFFFF;
 }
+
+/* Hauteur homogène des titres : espace réservé pour trois lignes. */
+#blog-entries.blog-grid .blog-entry-header {
+    min-height: 4.5em;
+}
