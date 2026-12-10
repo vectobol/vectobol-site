@@ -1,0 +1,80 @@
+/* =========================================================
+   VECTOBOL — PAGE PARTENAIRES
+   Styles spécifiques au contenu portant .vb-partners-page.
+========================================================= */
+
+/* Conteneur général */
+.vb-partners-page {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Titres des sections */
+.vb-partners-page h2 {
+    margin-top: 42px;
+    margin-bottom: 22px;
+}
+
+/* Cartes partenaires */
+.vb-partners-page .vb-partner-card {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    background: #F1F4F3;
+    border: 1px solid #DCE5E2;
+    border-radius: 10px;
+}
+
+/* Images et logos */
+.vb-partners-page .vb-partner-card img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 105px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+/* Titres des cartes */
+.vb-partners-page .vb-partner-card h3 {
+    margin-top: 12px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+/* Textes */
+.vb-partners-page .vb-partner-card p {
+    text-align: left;
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+/* Logos SEDES */
+.vb-partners-page .vb-partner-card .wp-block-columns {
+    align-items: center;
+    gap: 12px;
+}
+
+.vb-partners-page .vb-partner-card .wp-block-columns img {
+    max-height: 85px;
+    margin-bottom: 18px;
+}
+
+/* Espacement avant la carte IRD Bolivie */
+.vb-partners-page .wp-block-columns + .vb-partner-card {
+    margin-top: 25px;
+}
+
+/* Affichage mobile */
+@media (max-width: 781px) {
+    .vb-partners-page .wp-block-columns {
+        flex-wrap: wrap;
+    }
+
+    .vb-partners-page .vb-partner-card {
+        padding: 20px;
+    }
+}
