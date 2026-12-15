@@ -349,6 +349,28 @@ add_filter( 'theme_mod_ocean_blog_style', 'vb_blog_archive_force_thumbnail_style
 add_filter( 'ocean_blog_entry_style', 'vb_blog_archive_force_thumbnail_style' );
 
 /**
+ * Keep the archive thumbnails on the left and avoid a duplicate OceanWP
+ * archive title; the child template prints its own translated H1.
+ */
+function vb_blog_archive_force_left_thumbnail( $position ) {
+    if ( is_home() || is_category() || is_tag() ) {
+        return 'left';
+    }
+
+    return $position;
+}
+add_filter( 'theme_mod_ocean_blog_thumbnail_image_position', 'vb_blog_archive_force_left_thumbnail' );
+
+function vb_blog_archive_hide_ocean_page_header( $display ) {
+    if ( is_home() ) {
+        return false;
+    }
+
+    return $display;
+}
+add_filter( 'ocean_display_page_header', 'vb_blog_archive_hide_ocean_page_header' );
+
+/**
  * Use standard pagination on the main blog index so query-string filters
  * are retained by normal WordPress pagination links.
  */
