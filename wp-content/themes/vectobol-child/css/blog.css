@@ -310,3 +310,10 @@
         font-size: 18px;
     }
 }
+
+
+/* Keep the keyword search field white, matching the category and tag selects. */
+.vb-blog-filters .vb-blog-search-field input[type="search"] {
+    background-color: #FFFFFF !important;
+    color: #222222;
+}
