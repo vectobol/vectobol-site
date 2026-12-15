@@ -1,8 +1,106 @@
-import { pretty } from "/wp-content/themes/vectobol-child/js/list/format.js";
-
 /* ==========================================================
    table.js
-   Affichage de la table uniquement
+   Affichage sécurisé de la table uniquement
+========================================================== */
+
+/**
+ * Ajoute un nom taxonomique au DOM sans interpréter sa valeur comme du HTML.
+ * La capitalisation reprend le comportement de pretty() dans format.js.
+ */
+function appendTaxonName(parent, value, type = "") {
+
+  const name = String(value || "").trim();
+  if (!name) return false;
+
+  let formattedName = name;
+
+  if (type === "species") {
+    formattedName =
+      name.charAt(0).toLowerCase() + name.slice(1);
+  }
+  else if (type === "genus" || type === "subgenus") {
+    formattedName =
+      name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+  }
+
+  if (type === "species" || type === "genus" || type === "subgenus") {
+    const italic = document.createElement("i");
+    italic.textContent = formattedName;
+    parent.appendChild(italic);
+  }
+  else {
+    parent.appendChild(document.createTextNode(formattedName));
+  }
+
+  return true;
+}
+
+
+/**
+ * Construit une cellule contenant le nom scientifique et, si disponible,
+ * le lien vers la fiche espèce.
+ */
+function createScientificNameCell(row, speciesLink) {
+
+  const cell = document.createElement("td");
+  const url = speciesLink(row);
+  const nameContainer = document.createElement(url ? "a" : "span");
+
+  nameContainer.className = url ? "species-link" : "species-text";
+
+  // speciesLink() construit une URL locale vers la fiche espèce.
+  if (url) {
+    nameContainer.href = url;
+  }
+
+  const hasGenus = appendTaxonName(nameContainer, row.genus, "genus");
+  const hasSpecies = appendTaxonName(nameContainer, row.species, "species");
+
+  if (hasGenus && hasSpecies) {
+    nameContainer.insertBefore(
+      document.createTextNode(" "),
+      nameContainer.lastChild
+    );
+  }
+
+  cell.appendChild(nameContainer);
+
+  /* ----------------------------------------------------
+     Indicateur de statut de la fiche espèce
+  ---------------------------------------------------- */
+
+  const lang =
+    (document.documentElement.lang || "fr")
+      .toLowerCase()
+      .split("-")[0];
+
+  const status = row[`status_${lang}`] || "";
+
+  if (row.has_ecology && status) {
+
+    const statusIndicator = document.createElement("span");
+    statusIndicator.classList.add("species-status");
+
+    if (status === "ready") {
+      statusIndicator.classList.add("status-ready");
+    }
+    else if (status === "in_progress") {
+      statusIndicator.classList.add("status-progress");
+    }
+    else if (status === "draft") {
+      statusIndicator.classList.add("status-draft");
+    }
+
+    statusIndicator.title = status;
+    cell.appendChild(statusIndicator);
+  }
+
+  return cell;
+}
+
+
+/* ==========================================================
+   Rendu du tableau
 ========================================================== */
 
 export function renderTable({
@@ -13,103 +111,52 @@ export function renderTable({
 
   if (!tbody) return;
 
-  tbody.innerHTML = "";
+  // Supprime le contenu précédent sans analyser de chaîne HTML.
+  tbody.replaceChildren();
 
   if (!rows.length) {
 
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6" class="taxo-empty">
-          No results
-        </td>
-      </tr>
-    `;
+    const tr = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 6;
+    cell.className = "taxo-empty";
+    cell.textContent = "No results";
+
+    tr.appendChild(cell);
+    tbody.appendChild(tr);
 
     return;
   }
 
   rows.forEach(row => {
 
+    const taxon = row || {};
     const tr = document.createElement("tr");
 
-    /* ----------------------------------------------------
-       Scientific name
-    ---------------------------------------------------- */
+    const familyCell = document.createElement("td");
+    familyCell.textContent = taxon.family ?? "";
+    tr.appendChild(familyCell);
 
-    const scientificName = `
-      ${pretty(row.genus, "genus")}
-      ${pretty(row.species, "species")}
-    `.replace(/\s+/g," ").trim();
+    const subfamilyCell = document.createElement("td");
+    subfamilyCell.textContent = taxon.subfamily ?? "";
+    tr.appendChild(subfamilyCell);
 
-    /* ----------------------------------------------------
-       Species link
-    ---------------------------------------------------- */
+    const tribeCell = document.createElement("td");
+    tribeCell.textContent = taxon.tribe ?? "";
+    tr.appendChild(tribeCell);
 
-    const url = speciesLink(row);
+    const genusCell = document.createElement("td");
+    appendTaxonName(genusCell, taxon.genus, "genus");
+    tr.appendChild(genusCell);
 
-    const speciesCell = url
+    const subgenusCell = document.createElement("td");
+    appendTaxonName(subgenusCell, taxon.subgenus, "subgenus");
+    tr.appendChild(subgenusCell);
 
-      ? `<a class="species-link" href="${url}">
-            ${scientificName}
-         </a>`
-
-      : `<span class="species-text">
-            ${scientificName}
-         </span>`;
-
-    
-
-    /* ----------------------------------------------------
-      Species sheet status
-    ---------------------------------------------------- */
-
-    const lang =
-      (document.documentElement.lang || "fr")
-        .toLowerCase()
-        .split("-")[0];
-
-    const statusKey = `status_${lang}`;
-
-    const status = row[statusKey] || "";
-
-    let statusClass = "";
-
-    if (status === "ready") {
-      statusClass = "status-ready";
-    }
-    else if (status === "in_progress") {
-      statusClass = "status-progress";
-    }
-    else if (status === "draft") {
-      statusClass = "status-draft";
-    }
-
-    const statusIndicator =
-      row.has_ecology && status
-        ? `<span class="species-status ${statusClass}"
-                title="${status}">
-          </span>`
-        : "";
-
-    
-    /* ----------------------------------------------------
-       Row
-    ---------------------------------------------------- */
-
-    tr.innerHTML = `
-      <td>${row.family}</td>
-      <td>${row.subfamily}</td>
-      <td>${row.tribe}</td>
-      <td>${pretty(row.genus,"genus")}</td>
-      <td>${pretty(row.subgenus,"subgenus")}</td>
-      <td>
-        ${speciesCell}
-        ${statusIndicator}
-      </td>
-    `;
+    tr.appendChild(createScientificNameCell(taxon, speciesLink));
 
     tbody.appendChild(tr);
-
   });
 
 }
