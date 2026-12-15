@@ -539,7 +539,7 @@ function vb_blog_archive_render_header_and_filters() {
 
             <div class="vb-blog-filter-actions">
                 <button type="submit" class="vb-blog-search-button"><?php echo esc_html( $labels['search_button'] ); ?></button>
-                <?php if ( '' !== $search || $cat_id || $tag_id ) : ?>
+                <?php if ( '' !== $search || $cat_id || $tag_id || $year ) : ?>
                     <a class="vb-blog-reset" href="<?php echo esc_url( $action_url ); ?>"><?php echo esc_html( $labels['reset'] ); ?></a>
                 <?php endif; ?>
             </div>
