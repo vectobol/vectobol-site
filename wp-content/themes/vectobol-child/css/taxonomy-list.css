@@ -230,6 +230,31 @@
   transform: scale(0.97);
 }
 
+/* 11 bis. EXPORT CSV */
+#taxo-app .taxo-export-button {
+  background: #315f57;
+  color: #fff;
+  border: 1px solid #315f57;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.95em;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease-in-out;
+}
+
+#taxo-app .taxo-export-button:hover:not(:disabled) {
+  background: #264c46;
+  border-color: #264c46;
+}
+
+#taxo-app .taxo-export-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* 12. EN-TÊTE DU TABLEAU */
 #taxo-app #taxoTable thead tr:not(.filter-row) th {
   background: #2f3b46;
