@@ -327,3 +327,8 @@
     background-color: #FFFFFF !important;
     color: #222222;
 }
+
+/* Hide the comments metadata on blog archive cards. */
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-comments {
+    display: none;
+}
