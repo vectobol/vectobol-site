@@ -608,23 +608,3 @@ function vb_blog_archive_hide_default_category_from_entries( $categories, $post_
     );
 }
 add_filter( 'get_the_categories', 'vb_blog_archive_hide_default_category_from_entries', 10, 2 );
-
-/**
- * Append a translated link to the full article after each blog archive excerpt.
- */
-function vb_blog_archive_append_read_more( $excerpt ) {
-    if ( ! is_home() || ! in_the_loop() ) {
-        return $excerpt;
-    }
-
-    $labels = vb_blog_archive_labels();
-    $link   = sprintf(
-        ' <a class="vb-blog-read-more" href="%1$s">%2$s</a>',
-        esc_url( get_permalink() ),
-        esc_html( $labels['read_more'] )
-    );
-
-    return $excerpt . $link;
-}
-add_filter( 'the_excerpt', 'vb_blog_archive_append_read_more', 20 );
-
