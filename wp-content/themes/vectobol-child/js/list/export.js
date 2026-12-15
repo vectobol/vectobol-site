@@ -19,11 +19,11 @@ function csvCell(value) {
   let text = String(value ?? "");
 
   // Empêche l'interprétation de valeurs textuelles comme formules tableur.
-  if (/^[=+@\\-\\t\\r]/.test(text)) {
+  if (/^[=+\-@\t\r]/.test(text)) {
     text = "'" + text;
   }
 
-  return `"${text.replace(/"/g, '""')}"`;
+  return \`"\${text.replace(/"/g, '""')}"\`;
 }
 
 function localDateISO() {
@@ -31,7 +31,7 @@ function localDateISO() {
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return \`\${year}-\${month}-\${day}\`;
 }
 
 function getSourceUrl() {
@@ -67,7 +67,7 @@ function describeFilters(filters = {}) {
     const displayValue = key === "status"
       ? ({ ready: "Disponible", in_progress: "En cours", draft: "Brouillon", none: "Sans fiche" }[value] || value)
       : value;
-    return `${labels[key] || key}: ${displayValue}`;
+    return \`\${labels[key] || key}: \${displayValue}\`;
   }).join(" ; ");
 }
 
@@ -93,13 +93,13 @@ export function exportCSV(rows = [], filters = {}) {
       .join(";"))
   ];
 
-  const csv = "\\uFEFF" + lines.join("\\r\\n");
+  const csv = "\uFEFF" + lines.join("\r\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = `vectobol_liste_taxonomique_${date}.csv`;
+  link.download = \`vectobol_liste_taxonomique_\${date}.csv\`;
   document.body.appendChild(link);
   link.click();
   link.remove();
