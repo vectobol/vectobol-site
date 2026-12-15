@@ -238,6 +238,19 @@
     margin: 0;
 }
 
+#blog-entries .blog-entry.thumbnail-entry .vb-blog-read-more {
+    display: inline-block;
+    margin-top: 6px;
+    color: #315F57;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .vb-blog-read-more:hover {
+    color: #264C46;
+}
+
+
 #blog-entries .blog-entry.thumbnail-entry .blog-entry-bottom {
     margin-top: 12px;
     color: #777777;
