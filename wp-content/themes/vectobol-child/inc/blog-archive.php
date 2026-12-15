@@ -63,6 +63,7 @@ function vb_blog_archive_labels() {
             'many_results'       => '%s articles',
             'no_results'         => 'Aucun article ne correspond à vos critères. Essayez d’autres termes ou réinitialisez les filtres.',
             'empty'              => 'Aucun article n’est disponible pour le moment.',
+            'read_more'          => 'Voir plus',
         ),
         'en' => array(
             'title'              => 'Scientific news and network activities',
@@ -82,6 +83,7 @@ function vb_blog_archive_labels() {
             'many_results'       => '%s articles',
             'no_results'         => 'No articles match your criteria. Try different terms or clear the filters.',
             'empty'              => 'No articles are available at the moment.',
+            'read_more'          => 'Read more',
         ),
         'es' => array(
             'title'              => 'Noticias científicas y actividades de la red',
@@ -101,6 +103,7 @@ function vb_blog_archive_labels() {
             'many_results'       => '%s artículos',
             'no_results'         => 'Ningún artículo coincide con los criterios seleccionados. Pruebe otras palabras o limpie los filtros.',
             'empty'              => 'No hay artículos disponibles por el momento.',
+            'read_more'          => 'Ver más',
         ),
     );
 
@@ -605,3 +608,23 @@ function vb_blog_archive_hide_default_category_from_entries( $categories, $post_
     );
 }
 add_filter( 'get_the_categories', 'vb_blog_archive_hide_default_category_from_entries', 10, 2 );
+
+/**
+ * Append a translated link to the full article after each blog archive excerpt.
+ */
+function vb_blog_archive_append_read_more( $excerpt ) {
+    if ( ! is_home() || ! in_the_loop() ) {
+        return $excerpt;
+    }
+
+    $labels = vb_blog_archive_labels();
+    $link   = sprintf(
+        ' <a class="vb-blog-read-more" href="%1$s">%2$s</a>',
+        esc_url( get_permalink() ),
+        esc_html( $labels['read_more'] )
+    );
+
+    return $excerpt . $link;
+}
+add_filter( 'the_excerpt', 'vb_blog_archive_append_read_more', 20 );
+
