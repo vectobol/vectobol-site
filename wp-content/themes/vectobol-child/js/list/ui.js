@@ -12,9 +12,12 @@ import { renderTable } from "./table.js";
 import { paginate } from "./pager.js";
 import {
   applyFilters,
+  getGlobalQuery,
+  getStatusFilter,
   setGlobalQuery,
   setStatusFilter
 } from "./filters.js";
+import { exportCSV } from "./export.js";
 
 import { speciesLink } from "./links.js";
 
@@ -74,6 +77,7 @@ let searchInput;
 let statusFilter;
 
 let resetButton;
+let exportButton;
 
 let selects = [];
 
@@ -488,6 +492,60 @@ function bindReset() {
 
 
 /* =========================================================
+   EXPORT CSV
+========================================================= */
+
+function getExportFilters() {
+
+  const filters = {};
+
+  [...topSelects, ...tableSelects].forEach(select => {
+    const key = select.dataset.k;
+    if (key && select.value) filters[key] = select.value;
+  });
+
+  const query = getGlobalQuery();
+  const status = getStatusFilter();
+
+  if (query) filters.search = query;
+  if (status) filters.status = status;
+
+  return filters;
+}
+
+function bindExportButton() {
+
+  const app = document.querySelector("#taxo-app");
+  const tools = app?.querySelector(".right-tools");
+
+  if (!tools) return;
+
+  exportButton = tools.querySelector("#taxoExportCsv");
+
+  if (exportButton) return;
+
+  exportButton = document.createElement("button");
+  exportButton.type = "button";
+  exportButton.id = "taxoExportCsv";
+  exportButton.className = "taxo-export-button";
+
+  const lang = (document.documentElement.lang || "fr").toLowerCase().split("-")[0];
+  exportButton.textContent = lang === "en"
+    ? "Export CSV"
+    : lang === "es"
+      ? "Exportar CSV"
+      : "Exporter CSV";
+
+  exportButton.addEventListener("click", () => {
+    if (!filteredRows.length) return;
+    exportCSV(filteredRows, getExportFilters());
+  });
+
+  tools.appendChild(exportButton);
+}
+
+
+/* =========================================================
    PAGINATION
 ========================================================= */
 
@@ -892,6 +950,9 @@ function render() {
 
   }
 
+  if (exportButton) {
+    exportButton.disabled = filteredRows.length === 0;
+  }
 
   // Mise à jour des libellés traduisibles
   renderLabels();
@@ -1013,6 +1074,8 @@ export function initUI(rows) {
   bindSearch();
 
   bindStatusFilter();
+
+  bindExportButton();
 
   updateStatusFilterDot();
 
