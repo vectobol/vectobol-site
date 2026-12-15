@@ -238,7 +238,8 @@ function vb_blog_archive_filter_main_query( $query ) {
     }
 
     $query->set( 'post_type', 'post' );
-    $query->set( 'posts_per_page', 8 );
+    $posts_per_page = absint( get_option( 'posts_per_page', 8 ) );
+    $query->set( 'posts_per_page', max( 1, $posts_per_page ) );
     $query->set( 'ignore_sticky_posts', true );
 
     $language = vb_blog_archive_language();
