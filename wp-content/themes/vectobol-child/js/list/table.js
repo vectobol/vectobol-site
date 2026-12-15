@@ -53,15 +53,9 @@ function createScientificNameCell(row, speciesLink) {
     nameContainer.href = url;
   }
 
-  const hasGenus = appendTaxonName(nameContainer, row.genus, "genus");
-  const hasSpecies = appendTaxonName(nameContainer, row.species, "species");
-
-  if (hasGenus && hasSpecies) {
-    nameContainer.insertBefore(
-      document.createTextNode(" "),
-      nameContainer.lastChild
-    );
-  }
+  // Le genre est déjà affiché dans sa propre colonne :
+  // seule l'épithète spécifique est répétée dans cette cellule.
+  appendTaxonName(nameContainer, row.species, "species");
 
   cell.appendChild(nameContainer);
 
