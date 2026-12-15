@@ -56,6 +56,7 @@ add_action('wp_enqueue_scripts', function () {
 
 
 
+
 /* =========================================================
    2. LIST PIPELINE (TABLE TAXO)
 ========================================================= */
@@ -1024,7 +1025,7 @@ add_action('wp_enqueue_scripts', function () {
     }
 
 
-
+    
     wp_enqueue_style(
             'vectobol-collaborators',
             get_stylesheet_directory_uri() . '/css/collaborators.css',
