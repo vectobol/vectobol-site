@@ -48,7 +48,7 @@ function vb_blog_archive_labels() {
         'fr' => array(
             'title'              => 'Actualités scientifiques et activités du réseau',
             'intro'              => 'Suivez les actualités scientifiques, les travaux et les activités du réseau VECTOBOL autour des insectes hématophages et de leurs enjeux écologiques et sanitaires.',
-            'filters_title'      => 'Rechercher un article',
+            'filters_title'      => 'Rechercher une actualité',
             'search_label'       => 'Mots-clés',
             'search_placeholder' => 'Rechercher dans le blog…',
             'category_label'     => 'Catégorie',
@@ -67,7 +67,7 @@ function vb_blog_archive_labels() {
         'en' => array(
             'title'              => 'Scientific news and network activities',
             'intro'              => 'Follow scientific news, research work and activities of the VECTOBOL network on blood-feeding insects and their ecological and public health relevance.',
-            'filters_title'      => 'Search articles',
+            'filters_title'      => 'Search news',
             'search_label'       => 'Keywords',
             'search_placeholder' => 'Search the blog…',
             'category_label'     => 'Category',
@@ -86,7 +86,7 @@ function vb_blog_archive_labels() {
         'es' => array(
             'title'              => 'Noticias científicas y actividades de la red',
             'intro'              => 'Consulte las noticias científicas, los trabajos y las actividades de la red VECTOBOL sobre insectos hematófagos y su importancia ecológica y sanitaria.',
-            'filters_title'      => 'Buscar artículos',
+            'filters_title'      => 'Buscar noticias',
             'search_label'       => 'Palabras clave',
             'search_placeholder' => 'Buscar en el blog…',
             'category_label'     => 'Categoría',
