@@ -372,6 +372,13 @@ function vb_blog_archive_render_header_and_filters() {
     $categories = vb_blog_archive_get_filter_terms( 'category' );
     $tags       = vb_blog_archive_get_filter_terms( 'post_tag' );
     $action_url = vb_blog_archive_url();
+    $form_classes = 'vb-blog-filters';
+    if ( ! empty( $categories ) ) {
+        $form_classes .= ' has-categories';
+    }
+    if ( ! empty( $tags ) ) {
+        $form_classes .= ' has-tags';
+    }
     ?>
     <section class="vb-blog-archive" aria-labelledby="vb-blog-title">
         <header class="vb-blog-header">
@@ -379,7 +386,7 @@ function vb_blog_archive_render_header_and_filters() {
             <p><?php echo esc_html( $labels['intro'] ); ?></p>
         </header>
 
-        <form class="vb-blog-filters" method="get" action="<?php echo esc_url( $action_url ); ?>" role="search">
+        <form class="<?php echo esc_attr( $form_classes ); ?>" method="get" action="<?php echo esc_url( $action_url ); ?>" role="search">
             <div class="vb-blog-filter-field vb-blog-search-field">
                 <label for="vb-blog-q"><?php echo esc_html( $labels['search_label'] ); ?></label>
                 <input
@@ -462,3 +469,27 @@ function vb_blog_archive_render_empty_state() {
 
     echo '<div class="vb-blog-empty" role="status"><p>' . esc_html( $message ) . '</p></div>';
 }
+
+/**
+ * Hide the default uncategorized term from category labels on blog entries.
+ */
+function vb_blog_archive_hide_default_category_from_entries( $categories, $post_id ) {
+    if ( ! is_home() && ! is_category() && ! is_tag() ) {
+        return $categories;
+    }
+
+    $excluded_ids = vb_blog_archive_default_category_ids();
+    if ( empty( $excluded_ids ) || ! is_array( $categories ) ) {
+        return $categories;
+    }
+
+    return array_values(
+        array_filter(
+            $categories,
+            function ( $category ) use ( $excluded_ids ) {
+                return ! in_array( (int) $category->term_id, $excluded_ids, true );
+            }
+        )
+    );
+}
+add_filter( 'get_the_categories', 'vb_blog_archive_hide_default_category_from_entries', 10, 2 );
