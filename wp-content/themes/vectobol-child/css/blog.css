@@ -39,7 +39,7 @@
 
 .vb-blog-filters {
     display: grid;
-    grid-template-columns: minmax(220px, 2fr) minmax(170px, 1fr) minmax(170px, 1fr) auto;
+    grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) minmax(140px, 1fr) minmax(120px, 0.8fr) auto;
     align-items: end;
     gap: 14px;
     margin: 0;
@@ -60,6 +60,16 @@
 
 .vb-blog-filters:not(.has-tags):not(.has-categories) {
     grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Layouts when one or both taxonomy filters are not available. */
+.vb-blog-filters.has-years:not(.has-categories):not(.has-tags) {
+    grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) auto;
+}
+
+.vb-blog-filters.has-years.has-categories:not(.has-tags),
+.vb-blog-filters.has-years.has-tags:not(.has-categories) {
+    grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) minmax(120px, 0.8fr) auto;
 }
 
 .vb-blog-filter-field {
