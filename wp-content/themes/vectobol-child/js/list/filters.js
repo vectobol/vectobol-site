@@ -51,7 +51,11 @@ export function applyFilters(rows){
 
     const ui = {};
 
-    document.querySelectorAll(".f").forEach(select => {
+    const app = document.querySelector("#taxo-app");
+
+    if (!app) return rows;
+
+    app.querySelectorAll(".f").forEach(select => {
 
         ui[select.dataset.k] = select.value;
 
