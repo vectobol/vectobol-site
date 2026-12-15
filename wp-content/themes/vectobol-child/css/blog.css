@@ -238,9 +238,14 @@
     margin: 0;
 }
 
+#blog-entries .blog-entry.thumbnail-entry .vb-blog-read-more-wrap {
+    margin: 2px 0 0 !important;
+    line-height: 1.3;
+}
+
 #blog-entries .blog-entry.thumbnail-entry .vb-blog-read-more {
     display: inline-block;
-    margin-top: 6px;
+    margin-top: 0;
     color: #315F57;
     font-weight: 600;
     text-decoration: underline;
@@ -252,7 +257,7 @@
 
 
 #blog-entries .blog-entry.thumbnail-entry .blog-entry-bottom {
-    margin-top: 12px;
+    margin-top: 6px;
     color: #777777;
     font-size: 12px;
 }
