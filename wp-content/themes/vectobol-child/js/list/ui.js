@@ -12,8 +12,6 @@ import { renderTable } from "./table.js";
 import { paginate } from "./pager.js";
 import {
   applyFilters,
-  getGlobalQuery,
-  getStatusFilter,
   setGlobalQuery,
   setStatusFilter
 } from "./filters.js";
@@ -504,8 +502,8 @@ function getExportFilters() {
     if (key && select.value) filters[key] = select.value;
   });
 
-  const query = getGlobalQuery();
-  const status = getStatusFilter();
+  const query = searchInput?.value.trim() || "";
+  const status = statusFilter?.value || "";
 
   if (query) filters.search = query;
   if (status) filters.status = status;
