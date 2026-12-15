@@ -18,6 +18,7 @@ function vb_blog_archive_register_query_vars( $vars ) {
     $vars[] = 'vb_q';
     $vars[] = 'vb_cat';
     $vars[] = 'vb_tag';
+    $vars[] = 'vb_year';
 
     return $vars;
 }
@@ -54,6 +55,8 @@ function vb_blog_archive_labels() {
             'all_categories'     => 'Toutes les catégories',
             'tag_label'          => 'Étiquette',
             'all_tags'           => 'Toutes les étiquettes',
+            'year_label'         => 'Année',
+            'all_years'          => 'Toutes les années',
             'search_button'      => 'Rechercher',
             'reset'              => 'Réinitialiser les filtres',
             'one_result'         => '1 article',
@@ -71,6 +74,8 @@ function vb_blog_archive_labels() {
             'all_categories'     => 'All categories',
             'tag_label'          => 'Tag',
             'all_tags'           => 'All tags',
+            'year_label'         => 'Year',
+            'all_years'          => 'All years',
             'search_button'      => 'Search',
             'reset'              => 'Clear filters',
             'one_result'         => '1 article',
@@ -88,6 +93,8 @@ function vb_blog_archive_labels() {
             'all_categories'     => 'Todas las categorías',
             'tag_label'          => 'Etiqueta',
             'all_tags'           => 'Todas las etiquetas',
+            'year_label'         => 'Año',
+            'all_years'          => 'Todos los años',
             'search_button'      => 'Buscar',
             'reset'              => 'Limpiar filtros',
             'one_result'         => '1 artículo',
@@ -201,6 +208,51 @@ function vb_blog_archive_get_filter_terms( $taxonomy ) {
     return array_values( $terms );
 }
 
+
+/**
+ * Return the publication years available in the current Polylang language.
+ * The result is cached for the duration of the request.
+ */
+function vb_blog_archive_get_years() {
+    static $years = null;
+
+    if ( null !== $years ) {
+        return $years;
+    }
+
+    $args = array(
+        'post_type'        => 'post',
+        'post_status'      => 'publish',
+        'numberposts'      => -1,
+        'fields'           => 'ids',
+        'orderby'          => 'date',
+        'order'            => 'DESC',
+        'suppress_filters' => false,
+    );
+
+    if ( function_exists( 'pll_current_language' ) ) {
+        $args['lang'] = vb_blog_archive_language();
+    }
+
+    $post_ids = get_posts( $args );
+    $years    = array();
+
+    foreach ( $post_ids as $post_id ) {
+        $post_date = get_post_field( 'post_date', $post_id );
+        if ( $post_date ) {
+            $year = (int) substr( $post_date, 0, 4 );
+            if ( $year > 0 ) {
+                $years[] = $year;
+            }
+        }
+    }
+
+    $years = array_values( array_unique( $years ) );
+    rsort( $years, SORT_NUMERIC );
+
+    return $years;
+}
+
 /**
  * Validate a selected category or tag against the current language.
  */
@@ -233,7 +285,7 @@ function vb_blog_archive_validate_term_id( $term_id, $taxonomy ) {
 }
 
 /**
- * Apply search, category and tag filters to the main posts-page query.
+ * Apply search, category, tag and publication-year filters to the main posts-page query.
  */
 function vb_blog_archive_filter_main_query( $query ) {
     if ( is_admin() || ! $query->is_main_query() || ! $query->is_home() ) {
@@ -272,6 +324,18 @@ function vb_blog_archive_filter_main_query( $query ) {
         $query->set( 'vb_cat', $category_id );
     } else {
         $query->set( 'vb_cat', 0 );
+    }
+
+    $year = absint( $query->get( 'vb_year' ) );
+    if ( $year && in_array( $year, vb_blog_archive_get_years(), true ) ) {
+        $query->set( 'date_query', array(
+            array(
+                'year' => $year,
+            ),
+        ) );
+        $query->set( 'vb_year', $year );
+    } else {
+        $query->set( 'vb_year', 0 );
     }
 
     $tag_id = vb_blog_archive_validate_term_id( $query->get( 'vb_tag' ), 'post_tag' );
@@ -395,8 +459,10 @@ function vb_blog_archive_render_header_and_filters() {
     $search     = sanitize_text_field( (string) get_query_var( 'vb_q' ) );
     $cat_id     = absint( get_query_var( 'vb_cat' ) );
     $tag_id     = absint( get_query_var( 'vb_tag' ) );
+    $year       = absint( get_query_var( 'vb_year' ) );
     $categories = vb_blog_archive_get_filter_terms( 'category' );
     $tags       = vb_blog_archive_get_filter_terms( 'post_tag' );
+    $years      = vb_blog_archive_get_years();
     $action_url = vb_blog_archive_url();
     $form_classes = 'vb-blog-filters';
     if ( ! empty( $categories ) ) {
@@ -404,6 +470,9 @@ function vb_blog_archive_render_header_and_filters() {
     }
     if ( ! empty( $tags ) ) {
         $form_classes .= ' has-tags';
+    }
+    if ( ! empty( $years ) ) {
+        $form_classes .= ' has-years';
     }
     ?>
     <section class="vb-blog-archive" aria-labelledby="vb-blog-title">
@@ -454,9 +523,23 @@ function vb_blog_archive_render_header_and_filters() {
                 </div>
             <?php endif; ?>
 
+            <?php if ( ! empty( $years ) ) : ?>
+                <div class="vb-blog-filter-field">
+                    <label for="vb-blog-year"><?php echo esc_html( $labels['year_label'] ); ?></label>
+                    <select id="vb-blog-year" name="vb_year">
+                        <option value=""><?php echo esc_html( $labels['all_years'] ); ?></option>
+                        <?php foreach ( $years as $available_year ) : ?>
+                            <option value="<?php echo esc_attr( $available_year ); ?>" <?php selected( $year, $available_year ); ?>>
+                                <?php echo esc_html( $available_year ); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            <?php endif; ?>
+
             <div class="vb-blog-filter-actions">
                 <button type="submit" class="vb-blog-search-button"><?php echo esc_html( $labels['search_button'] ); ?></button>
-                <?php if ( '' !== $search || $cat_id || $tag_id ) : ?>
+                <?php if ( '' !== $search || $cat_id || $tag_id || $year ) : ?>
                     <a class="vb-blog-reset" href="<?php echo esc_url( $action_url ); ?>"><?php echo esc_html( $labels['reset'] ); ?></a>
                 <?php endif; ?>
             </div>
@@ -485,6 +568,7 @@ function vb_blog_archive_has_active_filters() {
         '' !== (string) get_query_var( 'vb_q' )
         || absint( get_query_var( 'vb_cat' ) )
         || absint( get_query_var( 'vb_tag' ) )
+        || absint( get_query_var( 'vb_year' ) )
     );
 }
 
