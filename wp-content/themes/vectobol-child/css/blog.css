@@ -1,15 +1,288 @@
 /* =========================================================
-   BLOG — CARTES DE LA GRILLE
-   Chargement sur les archives d’articles uniquement.
+   VECTOBOL — BLOG
+   Archive header, filters and horizontal article list.
+   Loaded on the main blog index and post archives.
 ========================================================= */
 
-#blog-entries.blog-grid .blog-entry-inner {
-    background-color: #F1F4F3;
-    overflow: hidden;
-    border-radius: 0 0 8px 8px;
+/* Archive heading */
+.vb-blog-archive {
+    margin: 0 0 30px;
 }
 
-/* L’image reste sur fond blanc et conserve sa présentation actuelle. */
-#blog-entries.blog-grid .blog-entry-inner > .thumbnail {
-    background-color: #FFFFFF;
+.vb-blog-header {
+    margin: 0 0 24px;
+}
+
+.vb-blog-header h1 {
+    margin: 0 0 12px;
+    color: #222222;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.vb-blog-header p {
+    max-width: 850px;
+    margin: 0;
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* Search and taxonomy filters */
+.vb-blog-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(170px, 1fr) minmax(170px, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    margin: 0;
+    padding: 18px;
+    background: #F1F4F3;
+    border: 1px solid #E1E7E5;
+    border-radius: 8px;
+}
+
+.vb-blog-filter-field {
+    min-width: 0;
+}
+
+.vb-blog-filter-field label {
+    display: block;
+    margin: 0 0 7px;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vb-blog-filter-field input,
+.vb-blog-filter-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 9px 12px;
+    color: #222222;
+    background: #FFFFFF;
+    border: 1px solid #CDD6D2;
+    border-radius: 5px;
+    box-shadow: none;
+    font: inherit;
+    font-size: 14px;
+}
+
+.vb-blog-filter-field input:focus,
+.vb-blog-filter-field select:focus {
+    border-color: #315F57;
+    outline: 2px solid rgba(49, 95, 87, 0.16);
+    outline-offset: 1px;
+}
+
+.vb-blog-filter-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.vb-blog-search-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    color: #FFFFFF;
+    background: #315F57;
+    border: 1px solid #315F57;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.vb-blog-search-button:hover,
+.vb-blog-search-button:focus {
+    color: #FFFFFF;
+    background: #264C46;
+    border-color: #264C46;
+}
+
+.vb-blog-reset {
+    display: inline-block;
+    color: #315F57;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: underline;
+}
+
+.vb-blog-results-count {
+    margin: 16px 0 0;
+    color: #666666;
+    font-size: 13px;
+}
+
+/* Horizontal entries using OceanWP's native thumbnail-entry markup. */
+#blog-entries:not(.blog-grid) .blog-entry.thumbnail-entry {
+    float: none;
+    width: 100%;
+    margin: 0 0 22px;
+    clear: both;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-inner {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow: hidden;
+    background: #F1F4F3;
+    border: 1px solid #E5EAE8;
+    border-radius: 8px;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .thumbnail {
+    flex: 0 0 180px;
+    width: 180px;
+    max-width: 180px;
+    margin: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .thumbnail-link {
+    display: block;
+    height: 100%;
+    min-height: 150px;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 18px 22px;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-category {
+    margin: 0 0 7px;
+    color: #315F57;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-header {
+    margin: 0 0 8px;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-title a {
+    color: #263D38;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-title a:hover {
+    color: #315F57;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-summary {
+    margin: 0;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-summary p {
+    margin: 0;
+}
+
+#blog-entries .blog-entry.thumbnail-entry .blog-entry-bottom {
+    margin-top: 12px;
+    color: #777777;
+    font-size: 12px;
+}
+
+#blog-entries .blog-entry.thumbnail-entry.no-featured-image .blog-entry-content {
+    width: 100%;
+}
+
+/* Empty state */
+.vb-blog-empty {
+    margin: 20px 0 30px;
+    padding: 22px;
+    color: #444444;
+    background: #F1F4F3;
+    border: 1px solid #E1E7E5;
+    border-radius: 8px;
+}
+
+.vb-blog-empty p {
+    margin: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .vb-blog-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vb-blog-search-field {
+        grid-column: 1 / -1;
+    }
+
+    .vb-blog-filter-actions {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .vb-blog-filters {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .vb-blog-search-field {
+        grid-column: auto;
+    }
+
+    .vb-blog-filter-actions {
+        align-items: stretch;
+    }
+
+    .vb-blog-search-button {
+        width: 100%;
+    }
+
+    #blog-entries .blog-entry.thumbnail-entry .blog-entry-inner {
+        flex-direction: column;
+    }
+
+    #blog-entries .blog-entry.thumbnail-entry .thumbnail {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: none;
+    }
+
+    #blog-entries .blog-entry.thumbnail-entry .thumbnail-link,
+    #blog-entries .blog-entry.thumbnail-entry .thumbnail img {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    #blog-entries .blog-entry.thumbnail-entry .blog-entry-content {
+        padding: 16px;
+    }
+
+    #blog-entries .blog-entry.thumbnail-entry .blog-entry-title {
+        font-size: 18px;
+    }
 }
