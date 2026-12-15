@@ -1,125 +1,108 @@
-export function exportCSV(rows) {
+/* =========================================================
+   export.js
+   Export CSV de la liste taxonomique filtrée
+========================================================= */
 
-  let csv = "Family,Subfamily,Tribe,Genus,Subgenus,Species\n";
+const TAXONOMIC_COLUMNS = [
+  ["phylum", "Phylum"],
+  ["class", "Class"],
+  ["order", "Order"],
+  ["family", "Family"],
+  ["subfamily", "Subfamily"],
+  ["tribe", "Tribe"],
+  ["genus", "Genus"],
+  ["subgenus", "Subgenus"],
+  ["species", "Species"]
+];
 
-  rows.forEach(r => {
-    csv += [
-      r.family || "",
-      r.subfamily || "",
-      r.tribe || "",
-      r.genus || "",
-      r.subgenus || "",
-      r.species || ""
-    ].map(v =>
-      `"${String(v).replace(/"/g,'""')}"`
-    ).join(",") + "\n";
-  });
+function csvCell(value) {
+  let text = String(value ?? "");
 
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
+  // Empêche l'interprétation de valeurs textuelles comme formules tableur.
+  if (/^[=+@\\-\\t\\r]/.test(text)) {
+    text = "'" + text;
+  }
 
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "taxo_filtered.csv";
-  a.click();
-
-  URL.revokeObjectURL(url);
+  return `"${text.replace(/"/g, '""')}"`;
 }
 
-export function exportPDF(rows) {
+function localDateISO() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
-  const esc = (s) =>
-    String(s || "")
-      .replace(/&/g,"&amp;")
-      .replace(/</g,"&lt;")
-      .replace(/>/g,"&gt;");
+function getSourceUrl() {
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
 
-  const html = `
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-body{font-family:Arial;font-size:12px;margin:20px;}
-h3{margin-bottom:5px;}
-.source{font-size:11px;color:#555;margin-bottom:10px;}
-table{border-collapse:collapse;width:100%;}
-th,td{border:1px solid #ccc;padding:4px;text-align:left;}
-th{background:#eee;}
-i{font-style:italic;}
-</style>
-</head>
-<body>
-
-<h3>Taxonomic list</h3>
-<div class="source">Source: VectoBol database</div>
-
-Filtered species (${rows.length})
-
-<table>
-<tr>
-  <th>Family</th>
-  <th>Subfamily</th>
-  <th>Tribe</th>
-  <th>Taxon</th>
-</tr>
-
-${rows.map(r => {
-
-  const genus = r.genus
-    ? r.genus.charAt(0).toUpperCase() + r.genus.slice(1).toLowerCase()
-    : "";
-
-  const subgenus = r.subgenus
-    ? r.subgenus.charAt(0).toUpperCase() + r.subgenus.slice(1).toLowerCase()
-    : "";
-
-  const species = r.species ? r.species.toLowerCase() : "";
-
-  let scientific = genus;
-  if (subgenus) scientific += ` (${subgenus})`;
-  if (species) scientific += ` ${species}`;
-
-  let author = r.author || "";
-  let year = r.year || "";
-
-  let auth = "";
-  if (author && year) auth = `${author}, ${year}`;
-  else if (author) auth = author;
-  else if (year) auth = year;
-
-  if ((r.author_parentheses === true || r.author_parentheses === "TRUE") && auth) {
-    auth = `(${auth})`;
+  try {
+    return new URL(canonical || window.location.href).origin;
+  } catch {
+    return window.location.origin;
   }
+}
 
-  return `
-  <tr>
-    <td>${esc(r.family || "")}</td>
-    <td>${esc(r.subfamily || "")}</td>
-    <td>${esc(r.tribe || "")}</td>
-    <td><i>${esc(scientific)}</i> ${esc(auth)}</td>
-  </tr>`;
-}).join("")}
+function describeFilters(filters = {}) {
+  const labels = {
+    phylum: "Phylum",
+    class: "Class",
+    order: "Order",
+    family: "Family",
+    subfamily: "Subfamily",
+    tribe: "Tribe",
+    genus: "Genus",
+    subgenus: "Subgenus",
+    species: "Species",
+    search: "Recherche",
+    status: "Statut de la fiche"
+  };
 
-</table>
+  const entries = Object.entries(filters).filter(([, value]) => value !== "");
 
-</body>
-</html>
-`;
+  if (!entries.length) return "Aucun filtre — liste complète";
 
-  const win = window.open("about:blank", "_blank");
+  return entries.map(([key, value]) => {
+    const displayValue = key === "status"
+      ? ({ ready: "Disponible", in_progress: "En cours", draft: "Brouillon", none: "Sans fiche" }[value] || value)
+      : value;
+    return `${labels[key] || key}: ${displayValue}`;
+  }).join(" ; ");
+}
 
-  if (!win) {
-    alert("Autorise les popups pour exporter le PDF");
-    return;
-  }
+export function exportCSV(rows = [], filters = {}) {
 
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
+  if (!Array.isArray(rows) || !rows.length) return;
 
-  setTimeout(() => {
-    win.focus();
-    win.print();
-  }, 600);
+  const date = localDateISO();
+  const metadata = [
+    ["Source", "VECTOBOL – Vecteurs de Bolivie"],
+    ["URL", getSourceUrl()],
+    ["Date d'extraction", date],
+    ["Nombre d'espèces", rows.length],
+    ["Filtres appliqués", describeFilters(filters)]
+  ];
+
+  const lines = [
+    ...metadata.map(([key, value]) => [csvCell(key), csvCell(value)].join(";")),
+    "",
+    TAXONOMIC_COLUMNS.map(([, label]) => csvCell(label)).join(";"),
+    ...rows.map(row => TAXONOMIC_COLUMNS
+      .map(([key]) => csvCell(row?.[key]))
+      .join(";"))
+  ];
+
+  const csv = "\\uFEFF" + lines.join("\\r\\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `vectobol_liste_taxonomique_${date}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
