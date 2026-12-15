@@ -5,6 +5,7 @@ define('VECTOBOL_CACHE_VERSION', 'v1');
 /* Fil d’Ariane Yoast pour les pages Gutenberg VECTOBOL. */
 require_once get_stylesheet_directory() . '/inc/yoast-breadcrumbs.php';
 require_once get_stylesheet_directory() . '/inc/recent-posts.php';
+require_once get_stylesheet_directory() . '/inc/blog-archive.php';
 
 
 /* =========================================================
@@ -51,7 +52,6 @@ add_action('wp_enqueue_scripts', function () {
     );
 
 });
-
 
 
 
@@ -1024,7 +1024,7 @@ add_action('wp_enqueue_scripts', function () {
     }
 
 
-    
+
     wp_enqueue_style(
             'vectobol-collaborators',
             get_stylesheet_directory_uri() . '/css/collaborators.css',
