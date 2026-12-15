@@ -127,10 +127,8 @@ function getUIFilters() {
 
 function getEffectiveFilters() {
 
-  return {
-    ...(window.TAXO_INITIAL_FILTER || {}),
-    ...getUIFilters()
-  };
+  // Les filtres actifs sont portés directement par les menus de l'interface.
+  return getUIFilters();
 
 }
 
@@ -313,6 +311,47 @@ function updateCascadeOptions(lockedFilters = null) {
 
 
   updateClearStates();
+
+}
+
+
+/* =========================================================
+   APPLICATION DES FILTRES INITIAUX
+========================================================= */
+
+function applyInitialFilters(initialFilters = {}) {
+
+  const allSelects = [...topSelects, ...tableSelects];
+
+  TAXONOMIC_LEVELS.forEach(level => {
+
+    // Reconstruire les options avec les niveaux supérieurs déjà sélectionnés.
+    updateCascadeOptions();
+
+    const value = initialFilters?.[level];
+
+    if (value === undefined || value === null || value === "") {
+      return;
+    }
+
+    allSelects
+      .filter(select => select.dataset.k === level)
+      .forEach(select => {
+
+        const matchingOption = [...select.options].find(
+          option => norm(option.value) === norm(value)
+        );
+
+        if (matchingOption) {
+          select.value = matchingOption.value;
+        }
+
+      });
+
+  });
+
+  // Synchroniser les options avec l'ensemble des valeurs initiales.
+  updateCascadeOptions();
 
 }
 
@@ -894,23 +933,11 @@ export function initUI(rows) {
   }
 
 
-  baseRows =
-    rows.filter(r =>
+  // Conserver toutes les données : les filtres initiaux seront
+  // appliqués dans les menus, comme les filtres sélectionnés manuellement.
+  baseRows = [...rows];
 
-      Object.entries(
-        initialFilters
-      ).every(([k, v]) =>
-
-        !v ||
-        norm(r?.[k]) === norm(v)
-
-      )
-
-    );
-
-
-  filteredRows =
-    [...baseRows];
+  filteredRows = [...baseRows];
 
 
   tbody =
@@ -994,11 +1021,9 @@ export function initUI(rows) {
   bindPager();
 
 
-  // 2. cascade initial
-
-  updateCascadeOptions(
-    getEffectiveFilters()
-  );
+  // 2. Appliquer les filtres initiaux dans les menus déroulants.
+  // Ils deviennent ainsi des filtres ordinaires, supprimables par Reset.
+  applyInitialFilters(initialFilters);
 
 
   // 3. premier render
