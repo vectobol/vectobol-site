@@ -47,7 +47,8 @@ function vb_blog_archive_labels() {
         'fr' => array(
             'title'              => 'Actualités scientifiques et activités du réseau',
             'intro'              => 'Suivez les actualités scientifiques, les travaux et les activités du réseau VECTOBOL autour des insectes hématophages et de leurs enjeux écologiques et sanitaires.',
-            'search_label'       => 'Rechercher un article',
+            'filters_title'      => 'Rechercher un article',
+            'search_label'       => 'Mots-clés',
             'search_placeholder' => 'Rechercher dans le blog…',
             'category_label'     => 'Catégorie',
             'all_categories'     => 'Toutes les catégories',
@@ -63,7 +64,8 @@ function vb_blog_archive_labels() {
         'en' => array(
             'title'              => 'Scientific news and network activities',
             'intro'              => 'Follow scientific news, research work and activities of the VECTOBOL network on blood-feeding insects and their ecological and public health relevance.',
-            'search_label'       => 'Search articles',
+            'filters_title'      => 'Search articles',
+            'search_label'       => 'Keywords',
             'search_placeholder' => 'Search the blog…',
             'category_label'     => 'Category',
             'all_categories'     => 'All categories',
@@ -79,7 +81,8 @@ function vb_blog_archive_labels() {
         'es' => array(
             'title'              => 'Noticias científicas y actividades de la red',
             'intro'              => 'Consulte las noticias científicas, los trabajos y las actividades de la red VECTOBOL sobre insectos hematófagos y su importancia ecológica y sanitaria.',
-            'search_label'       => 'Buscar artículos',
+            'filters_title'      => 'Buscar artículos',
+            'search_label'       => 'Palabras clave',
             'search_placeholder' => 'Buscar en el blog…',
             'category_label'     => 'Categoría',
             'all_categories'     => 'Todas las categorías',
@@ -408,6 +411,8 @@ function vb_blog_archive_render_header_and_filters() {
             <h1 id="vb-blog-title"><?php echo esc_html( $labels['title'] ); ?></h1>
             <p><?php echo esc_html( $labels['intro'] ); ?></p>
         </header>
+
+        <h2 class="vb-blog-filters-title"><?php echo esc_html( $labels['filters_title'] ); ?></h2>
 
         <form class="<?php echo esc_attr( $form_classes ); ?>" method="get" action="<?php echo esc_url( $action_url ); ?>" role="search">
             <div class="vb-blog-filter-field vb-blog-search-field">
