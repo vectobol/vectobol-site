@@ -481,8 +481,7 @@ function bindReset() {
 
       resetState();
 
-      filteredRows =
-        [...baseRows];
+      filteredRows = sortRows([...baseRows]);
 
       updateCascadeOptions();
 
@@ -838,7 +837,7 @@ function renderHeaders() {
         sortState.direction = "asc";
       }
 
-      filteredRows = sortRows(filteredRows);
+      filteredRows = sortRows(applyFilters(baseRows));
       page = 1;
       render();
     });
