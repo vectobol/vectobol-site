@@ -67,7 +67,8 @@ function vb_taxonomy_navigation_items($post_id) {
         '/^(explorer|explore|explorar)$/i'
     );
 
-    // Chemin hiérarchique : racine scientifique, puis parent(s) intermédiaire(s).
+    // Chemin hiérarchique : racine scientifique, puis ses rubriques.
+    // « Toutes les espèces » est placé au même niveau que « Moustiques ».
     foreach ($ancestors_root_first as $ancestor_id) {
         if ((int) $ancestor_id === $explorer_root_id) {
             continue;
@@ -80,24 +81,21 @@ function vb_taxonomy_navigation_items($post_id) {
             'current' => false,
             'kind'    => 'ancestor',
         ];
-    }
 
-    // Lien vers « Toutes les espèces », frère de la rubrique Moustiques.
-    if ($species_root_id) {
-        $species_sections = vb_taxonomy_navigation_children($species_root_id);
+        if ((int) $ancestor_id === $species_root_id) {
+            foreach (vb_taxonomy_navigation_children($species_root_id) as $section) {
+                $title = remove_accents(get_the_title($section));
 
-        foreach ($species_sections as $section) {
-            $title = remove_accents(get_the_title($section));
-
-            if (preg_match('/(toutes les especes|all species|todas las especies)/i', $title)) {
-                $items[] = [
-                    'id'      => (int) $section->ID,
-                    'title'   => get_the_title($section),
-                    'url'     => get_permalink($section),
-                    'current' => false,
-                    'kind'    => 'all-species',
-                ];
-                break;
+                if (preg_match('/(toutes les especes|all species|todas las especies)/i', $title)) {
+                    $items[] = [
+                        'id'      => (int) $section->ID,
+                        'title'   => get_the_title($section),
+                        'url'     => get_permalink($section),
+                        'current' => false,
+                        'kind'    => 'all-species',
+                    ];
+                    break;
+                }
             }
         }
     }
