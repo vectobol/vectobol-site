@@ -373,6 +373,75 @@ function applyInitialFilters(initialFilters = {}) {
 /* =========================================================
    APPLICATION DES FILTRES + RENDER GLOBAL
 ========================================================= */
+/* ==========================================================
+   TRI ALPHABÉTIQUE DU TABLEAU
+========================================================== */
+
+function sortRows(rows) {
+
+  if (!sortState.key) return [...rows];
+
+  const key = sortState.key;
+  const direction = sortState.direction === "desc" ? -1 : 1;
+
+  return rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => {
+
+      const valueA = String(a.row?.[key] ?? "").trim();
+      const valueB = String(b.row?.[key] ?? "").trim();
+
+      // Les valeurs vides restent en fin de tableau, quel que soit le sens.
+      if (!valueA && valueB) return 1;
+      if (valueA && !valueB) return -1;
+      if (!valueA && !valueB) return a.index - b.index;
+
+      const comparison = valueA.localeCompare(valueB, undefined, {
+        sensitivity: "base",
+        numeric: true
+      });
+
+      return comparison === 0
+        ? a.index - b.index
+        : comparison * direction;
+    })
+    .map(item => item.row);
+}
+
+function updateSortHeaders() {
+
+  const headerRow = document.querySelector("#taxo-headers");
+  if (!headerRow) return;
+
+  headerRow.querySelectorAll("th").forEach(th => {
+    const button = th.querySelector("button[data-sort-key]");
+    if (!button) return;
+
+    const key = button.dataset.sortKey;
+    const active = sortState.key === key;
+    const label = button.dataset.label || button.textContent.trim();
+
+    button.textContent = active
+      ? `${label} ${sortState.direction === "asc" ? "↑" : "↓"}`
+      : label;
+
+    button.setAttribute(
+      "aria-label",
+      active
+        ? `${label}, ${sortState.direction === "asc" ? "ascending" : "descending"}`
+        : `Sort by ${label}`
+    );
+
+    th.setAttribute(
+      "aria-sort",
+      active
+        ? (sortState.direction === "asc" ? "ascending" : "descending")
+        : "none"
+    );
+  });
+}
+
+
 function applyAndRender() {
 
   setGlobalQuery(
