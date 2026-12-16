@@ -2,8 +2,9 @@
 /**
  * Navigation secondaire hiérarchique VECTOBOL.
  *
- * Prototype limité à la page Aedes (aedes-fr).
- * La navigation est construite à partir des relations parent/enfant WordPress.
+ * Le bandeau est inséré explicitement dans les pages avec le shortcode
+ * [vb_taxonomy_navigation]. Les liens sont construits depuis la hiérarchie
+ * réelle des pages WordPress et respectent la langue Polylang courante.
  */
 
 if (!defined('ABSPATH')) {
@@ -50,7 +51,7 @@ function vb_taxonomy_navigation_find_ancestor($ancestors, $pattern) {
 }
 
 /**
- * Construit les éléments du bandeau pour la page Aedes.
+ * Construit les éléments du bandeau pour la page courante.
  */
 function vb_taxonomy_navigation_items($post_id) {
     $items = [];
@@ -67,8 +68,13 @@ function vb_taxonomy_navigation_items($post_id) {
         '/^(explorer|explore|explorar)$/i'
     );
 
-    // Chemin hiérarchique : racine scientifique, puis ses rubriques.
-    // « Toutes les espèces » est placé au même niveau que « Moustiques ».
+    // Le shortcode est destiné aux pages appartenant à la rubrique scientifique.
+    if (!$species_root_id) {
+        return [];
+    }
+
+    // Chemin hiérarchique : racine scientifique, puis rubriques parentes.
+    // « Toutes les espèces » est placé au niveau des rubriques de groupes.
     foreach ($ancestors_root_first as $ancestor_id) {
         if ((int) $ancestor_id === $explorer_root_id) {
             continue;
@@ -100,7 +106,7 @@ function vb_taxonomy_navigation_items($post_id) {
         }
     }
 
-    // Pages sœurs du genre courant (par exemple Anopheles, Culex, Autres genres).
+    // Pages sœurs de la page courante.
     $parent_id = (int) wp_get_post_parent_id($post_id);
 
     foreach (vb_taxonomy_navigation_children($parent_id) as $sibling) {
@@ -139,7 +145,7 @@ function vb_taxonomy_navigation_items($post_id) {
     // Accès transversaux : autres rubriques directement sous « Explorer ».
     if ($explorer_root_id) {
         foreach (vb_taxonomy_navigation_children($explorer_root_id) as $section) {
-            if ($species_root_id && (int) $section->ID === $species_root_id) {
+            if ((int) $section->ID === $species_root_id) {
                 continue;
             }
 
@@ -170,22 +176,30 @@ function vb_taxonomy_navigation_items($post_id) {
 }
 
 /**
- * Affiche le bandeau uniquement sur la page de test Aedes.
+ * Génère le HTML du bandeau pour la page contenant le shortcode.
  */
-function vb_render_taxonomy_navigation() {
-    if (is_admin() || !is_page('aedes-fr')) {
-        return;
+function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
+    static $rendered = false;
+
+    if ($rendered || is_admin() || !is_page()) {
+        return '';
     }
 
     $post_id = get_queried_object_id();
+
+    if (!$post_id) {
+        return '';
+    }
+
     $items = vb_taxonomy_navigation_items($post_id);
 
     if (empty($items)) {
-        return;
+        return '';
     }
 
-    echo '<nav class="vb-taxonomy-nav" aria-label="' . esc_attr__('Navigation dans les rubriques', 'vectobol') . '">';
-    echo '<div class="vb-taxonomy-nav__inner">';
+    $rendered = true;
+    $html = '<nav class="vb-taxonomy-nav" aria-label="' . esc_attr__('Navigation dans les rubriques', 'vectobol') . '">';
+    $html .= '<div class="vb-taxonomy-nav__inner">';
 
     foreach ($items as $item) {
         $classes = ['vb-taxonomy-nav__link', 'vb-taxonomy-nav__link--' . sanitize_html_class($item['kind'])];
@@ -194,7 +208,7 @@ function vb_render_taxonomy_navigation() {
             $classes[] = 'is-current';
         }
 
-        printf(
+        $html .= sprintf(
             '<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
             esc_attr(implode(' ', $classes)),
             esc_url($item['url']),
@@ -203,16 +217,23 @@ function vb_render_taxonomy_navigation() {
         );
     }
 
-    echo '</div>';
-    echo '</nav>';
+    $html .= '</div></nav>';
+
+    return $html;
 }
-add_action('wp_body_open', 'vb_render_taxonomy_navigation', 20);
+add_shortcode('vb_taxonomy_navigation', 'vb_taxonomy_navigation_shortcode');
 
 /**
- * CSS chargé uniquement sur la page de test.
+ * Charge le CSS uniquement sur les pages contenant le shortcode.
  */
 function vb_enqueue_taxonomy_navigation_style() {
-    if (is_admin() || !is_page('aedes-fr')) {
+    if (is_admin() || !is_page()) {
+        return;
+    }
+
+    $post = get_post(get_queried_object_id());
+
+    if (!$post || !has_shortcode($post->post_content, 'vb_taxonomy_navigation')) {
         return;
     }
 
