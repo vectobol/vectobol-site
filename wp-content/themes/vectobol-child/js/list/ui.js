@@ -408,6 +408,55 @@ function sortRows(rows) {
     .map(item => item.row);
 }
 
+function updateTaxonHeaderCounts() {
+
+  const headerRow = document.querySelector("#taxo-headers");
+  if (!headerRow) return;
+
+  const levels = [
+    "family",
+    "subfamily",
+    "tribe",
+    "genus",
+    "subgenus",
+    "species"
+  ];
+
+  const counts = {};
+
+  levels.forEach(level => {
+
+    const uniqueValues = new Set();
+
+    filteredRows.forEach(row => {
+
+      const value = norm(row?.[level]);
+      if (!value) return;
+
+      // Une épithète spécifique n'est pas nécessairement unique :
+      // on distingue les espèces par la combinaison genre + épithète.
+      const uniqueKey = level === "species"
+        ? `${norm(row?.genus)}|${value}`
+        : value;
+
+      uniqueValues.add(uniqueKey);
+
+    });
+
+    counts[level] = uniqueValues.size;
+
+  });
+
+  headerRow.querySelectorAll("button[data-sort-key]").forEach(button => {
+    const level = button.dataset.sortKey;
+    button.dataset.count = String(counts[level] ?? 0);
+  });
+
+  updateSortHeaders();
+
+}
+
+
 function updateSortHeaders() {
 
   const headerRow = document.querySelector("#taxo-headers");
@@ -420,16 +469,18 @@ function updateSortHeaders() {
     const key = button.dataset.sortKey;
     const active = sortState.key === key;
     const label = button.dataset.label || button.textContent.trim();
+    const count = button.dataset.count ?? "0";
+    const labelWithCount = `${label} (${count})`;
 
     button.textContent = active
-      ? `${label} ${sortState.direction === "asc" ? "↑" : "↓"}`
-      : label;
+      ? `${labelWithCount} ${sortState.direction === "asc" ? "↑" : "↓"}`
+      : labelWithCount;
 
     button.setAttribute(
       "aria-label",
       active
-        ? `${label}, ${sortState.direction === "asc" ? "ascending" : "descending"}`
-        : `Sort by ${label}`
+        ? `${labelWithCount}, ${sortState.direction === "asc" ? "ascending" : "descending"}`
+        : `Sort by ${labelWithCount}`
     );
 
     th.setAttribute(
@@ -915,7 +966,7 @@ function renderHeaders() {
     tr.appendChild(th);
   });
 
-  updateSortHeaders();
+  updateTaxonHeaderCounts();
 
 }
 
@@ -1041,9 +1092,9 @@ function render() {
     exportButton.disabled = filteredRows.length === 0;
   }
 
-  // Mise à jour des libellés traduisibles et de l'indicateur de tri.
+  // Mise à jour des libellés traduisibles, des effectifs taxonomiques et du tri.
   renderLabels();
-  updateSortHeaders();
+  updateTaxonHeaderCounts();
 
 }
 
