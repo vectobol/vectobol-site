@@ -106,25 +106,8 @@ function vb_taxonomy_navigation_items($post_id) {
         }
     }
 
-    // Pages sœurs de la page courante.
-    $parent_id = (int) wp_get_post_parent_id($post_id);
-
-    foreach (vb_taxonomy_navigation_children($parent_id) as $sibling) {
-        if ((int) $sibling->ID === (int) $post_id) {
-            continue;
-        }
-
-        $items[] = [
-            'id'      => (int) $sibling->ID,
-            'title'   => get_the_title($sibling),
-            'url'     => get_permalink($sibling),
-            'current' => false,
-            'kind'    => 'sibling',
-        ];
-    }
-
-    // Page courante : insérée après les ancêtres et avant les pages sœurs.
-    $current_item = [
+    // Page courante : toujours visible et identifiée comme telle.
+    $items[] = [
         'id'      => (int) $post_id,
         'title'   => get_the_title($post_id),
         'url'     => get_permalink($post_id),
@@ -132,15 +115,30 @@ function vb_taxonomy_navigation_items($post_id) {
         'kind'    => 'current',
     ];
 
-    $insert_at = 0;
-    foreach ($items as $index => $item) {
-        if ($item['kind'] === 'sibling') {
-            $insert_at = $index;
-            break;
-        }
-        $insert_at = $index + 1;
+    // Priorité aux pages enfants. Si la page n'a pas d'enfant publié,
+    // proposer les pages sœurs pour permettre la navigation latérale.
+    $related_pages = vb_taxonomy_navigation_children($post_id);
+    $related_kind = 'child';
+
+    if (empty($related_pages)) {
+        $parent_id = (int) wp_get_post_parent_id($post_id);
+        $related_pages = vb_taxonomy_navigation_children($parent_id);
+        $related_kind = 'sibling';
     }
-    array_splice($items, $insert_at, 0, [$current_item]);
+
+    foreach ($related_pages as $related_page) {
+        if ((int) $related_page->ID === (int) $post_id) {
+            continue;
+        }
+
+        $items[] = [
+            'id'      => (int) $related_page->ID,
+            'title'   => get_the_title($related_page),
+            'url'     => get_permalink($related_page),
+            'current' => false,
+            'kind'    => $related_kind,
+        ];
+    }
 
     // Accès transversaux : autres rubriques directement sous « Explorer ».
     if ($explorer_root_id) {
@@ -221,7 +219,6 @@ function vb_render_taxonomy_navigation() {
     echo '</div>';
     echo '</nav>';
 }
-add_action('wp_body_open', 'vb_render_taxonomy_navigation', 20);
 
 /**
  * Le shortcode sert de marqueur : le bandeau est rendu sous le header
@@ -231,6 +228,8 @@ function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
     return '';
 }
 add_shortcode('vb_taxonomy_navigation', 'vb_taxonomy_navigation_shortcode');
+
+add_action('wp_body_open', 'vb_render_taxonomy_navigation', 20);
 
 /**
  * Charge le CSS uniquement sur les pages contenant le shortcode.
