@@ -1,0 +1,103 @@
+/* =========================================================
+   NAVIGATION SECONDAIRE — PROTOTYPE PAGE AEDES
+   Le header OceanWP est fixed : le bandeau se place dessous.
+========================================================= */
+
+.vb-taxonomy-nav {
+    position: sticky;
+    top: 50px;
+    z-index: 9980;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #dfe6e3;
+    box-shadow: 0 2px 5px rgba(24, 48, 42, 0.06);
+}
+
+.vb-taxonomy-nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 1200px;
+    min-height: 48px;
+    margin: 0 auto;
+    padding: 5px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.vb-taxonomy-nav__link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 34px;
+    padding: 6px 11px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #315f57;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vb-taxonomy-nav__link:hover,
+.vb-taxonomy-nav__link:focus-visible {
+    color: #24483f;
+    background: #edf3f0;
+    text-decoration: none;
+}
+
+.vb-taxonomy-nav__link.is-current {
+    color: #ffffff;
+    background: #315f57;
+    border-color: #315f57;
+    font-weight: 600;
+    cursor: default;
+}
+
+.vb-taxonomy-nav__link--cross-link {
+    margin-left: 4px;
+    border-color: #d7e2dd;
+}
+
+.vb-taxonomy-nav__link--cross-link:first-of-type {
+    margin-left: auto;
+}
+
+@media screen and (min-width: 783px) {
+    body.admin-bar .vb-taxonomy-nav {
+        top: 82px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .vb-taxonomy-nav {
+        top: 50px;
+    }
+
+    body.admin-bar .vb-taxonomy-nav {
+        top: 96px;
+    }
+
+    .vb-taxonomy-nav__inner {
+        min-height: 46px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .vb-taxonomy-nav__link {
+        min-height: 32px;
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vb-taxonomy-nav__link {
+        transition: none;
+    }
+}
