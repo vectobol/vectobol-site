@@ -6,6 +6,7 @@ define('VECTOBOL_CACHE_VERSION', 'v1');
 require_once get_stylesheet_directory() . '/inc/yoast-breadcrumbs.php';
 require_once get_stylesheet_directory() . '/inc/recent-posts.php';
 require_once get_stylesheet_directory() . '/inc/blog-archive.php';
+require_once get_stylesheet_directory() . '/inc/taxonomy-navigation.php';
 
 
 /* =========================================================
