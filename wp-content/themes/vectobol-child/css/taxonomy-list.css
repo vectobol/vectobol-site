@@ -517,3 +517,24 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* Tri des colonnes du tableau */
+#taxo-app #taxoTable thead tr:not(.filter-row) th .taxo-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+#taxo-app #taxoTable thead tr:not(.filter-row) th .taxo-sort-button:hover,
+#taxo-app #taxoTable thead tr:not(.filter-row) th .taxo-sort-button:focus-visible {
+  text-decoration: underline;
+  outline-offset: 3px;
+}
