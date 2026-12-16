@@ -57,6 +57,12 @@ let pageSize = 10;
 
 let totalPages = 1;
 
+// Tri du tableau : aucune colonne triée par défaut.
+let sortState = {
+  key: null,
+  direction: "asc"
+};
+
 
 /* =========================================================
    REFERENCES DOM
@@ -383,8 +389,7 @@ function applyAndRender() {
     getEffectiveFilters()
   );
 
-  filteredRows =
-    applyFilters(baseRows);
+  filteredRows = sortRows(applyFilters(baseRows));
 
   page = 1;
 
@@ -810,23 +815,39 @@ function renderHeaders() {
   ];
 
 
-  tr.innerHTML = "";
-
+  tr.replaceChildren();
 
   levels.forEach(level => {
 
-    const th =
-      document.createElement("th");
+    const th = document.createElement("th");
+    const label = window.VECTOBOL_I18N?.t?.(level) ?? level;
+    const button = document.createElement("button");
 
+    button.type = "button";
+    button.className = "taxo-sort-button";
+    button.dataset.sortKey = level;
+    button.dataset.label = label;
+    button.textContent = label;
 
-    th.textContent =
-      window.VECTOBOL_I18N?.t?.(level)
-      ?? level;
+    button.addEventListener("click", () => {
+      if (sortState.key === level) {
+        sortState.direction =
+          sortState.direction === "asc" ? "desc" : "asc";
+      } else {
+        sortState.key = level;
+        sortState.direction = "asc";
+      }
 
+      filteredRows = sortRows(filteredRows);
+      page = 1;
+      render();
+    });
 
+    th.appendChild(button);
     tr.appendChild(th);
-
   });
+
+  updateSortHeaders();
 
 }
 
@@ -952,8 +973,9 @@ function render() {
     exportButton.disabled = filteredRows.length === 0;
   }
 
-  // Mise à jour des libellés traduisibles
+  // Mise à jour des libellés traduisibles et de l'indicateur de tri.
   renderLabels();
+  updateSortHeaders();
 
 }
 
