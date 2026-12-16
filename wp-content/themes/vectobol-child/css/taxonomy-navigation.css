@@ -1,15 +1,19 @@
 /* =========================================================
    NAVIGATION SECONDAIRE — VECTOBOL
-   Le bandeau est rendu sous le header fixe OceanWP.
+   Bandeau aligné sur la colonne principale OceanWP.
 ========================================================= */
 
 .vb-taxonomy-nav {
     position: sticky;
     top: 50px;
     z-index: 9980;
-    width: calc(100% - 32px);
-    max-width: 1200px;
-    margin: 18px auto 28px;
+
+    /* Alignement sur le conteneur OceanWP et sa colonne principale
+       (largeur usuelle de la colonne de contenu : environ 70 %). */
+    width: min(calc((100vw - 40px) * 0.70), 840px);
+    max-width: calc(100vw - 40px);
+    margin: 18px 0 28px max(20px, calc((100vw - 1200px) / 2 + 15px));
+
     padding: 5px;
     background: #e4eee8;
     border: 1px solid #c8d9cf;
@@ -20,9 +24,9 @@
 .vb-taxonomy-nav__inner {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 5px 8px;
+    gap: 7px;
+    min-height: 44px;
+    padding: 4px 7px;
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
@@ -34,13 +38,13 @@
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
-    min-height: 35px;
-    padding: 7px 12px;
+    min-height: 32px;
+    padding: 6px 10px;
     border: 1px solid #cbd9d1;
     border-radius: 6px;
     background: #ffffff;
     color: #315f57;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1.25;
     text-decoration: none;
@@ -90,8 +94,8 @@
     .vb-taxonomy-nav {
         top: 50px;
         width: calc(100% - 20px);
-        margin-top: 14px;
-        margin-bottom: 24px;
+        max-width: none;
+        margin: 14px 10px 24px;
         padding: 4px;
         border-radius: 9px;
     }
@@ -101,16 +105,16 @@
     }
 
     .vb-taxonomy-nav__inner {
-        min-height: 44px;
+        min-height: 42px;
         padding-right: 6px;
         padding-left: 6px;
-        gap: 7px;
+        gap: 6px;
     }
 
     .vb-taxonomy-nav__link {
-        min-height: 33px;
-        padding: 6px 10px;
-        font-size: 12px;
+        min-height: 30px;
+        padding: 5px 9px;
+        font-size: 11px;
     }
 }
 
