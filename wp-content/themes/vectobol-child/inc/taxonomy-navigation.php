@@ -177,29 +177,30 @@ function vb_taxonomy_navigation_items($post_id) {
 
 /**
  * Génère le HTML du bandeau pour la page contenant le shortcode.
+ *
+ * Le rendu est déplacé dans wp_body_open afin que le bandeau soit hors
+ * des conteneurs du contenu Gutenberg : position: sticky fonctionne alors
+ * pendant toute la page. Le shortcode reste le déclencheur d'affichage.
  */
-function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
-    static $rendered = false;
-
-    if ($rendered || is_admin() || !is_page()) {
-        return '';
+function vb_render_taxonomy_navigation() {
+    if (is_admin() || !is_page()) {
+        return;
     }
 
-    $post_id = get_queried_object_id();
+    $post = get_post(get_queried_object_id());
 
-    if (!$post_id) {
-        return '';
+    if (!$post || !has_shortcode($post->post_content, 'vb_taxonomy_navigation')) {
+        return;
     }
 
-    $items = vb_taxonomy_navigation_items($post_id);
+    $items = vb_taxonomy_navigation_items($post->ID);
 
     if (empty($items)) {
-        return '';
+        return;
     }
 
-    $rendered = true;
-    $html = '<nav class="vb-taxonomy-nav" aria-label="' . esc_attr__('Navigation dans les rubriques', 'vectobol') . '">';
-    $html .= '<div class="vb-taxonomy-nav__inner">';
+    echo '<nav class="vb-taxonomy-nav" aria-label="' . esc_attr__('Navigation dans les rubriques', 'vectobol') . '">';
+    echo '<div class="vb-taxonomy-nav__inner">';
 
     foreach ($items as $item) {
         $classes = ['vb-taxonomy-nav__link', 'vb-taxonomy-nav__link--' . sanitize_html_class($item['kind'])];
@@ -208,7 +209,7 @@ function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
             $classes[] = 'is-current';
         }
 
-        $html .= sprintf(
+        printf(
             '<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
             esc_attr(implode(' ', $classes)),
             esc_url($item['url']),
@@ -217,9 +218,17 @@ function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
         );
     }
 
-    $html .= '</div></nav>';
+    echo '</div>';
+    echo '</nav>';
+}
+add_action('wp_body_open', 'vb_render_taxonomy_navigation', 20);
 
-    return $html;
+/**
+ * Le shortcode sert de marqueur : le bandeau est rendu sous le header
+ * pour préserver le comportement sticky, et non à son emplacement textuel.
+ */
+function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
+    return '';
 }
 add_shortcode('vb_taxonomy_navigation', 'vb_taxonomy_navigation_shortcode');
 
