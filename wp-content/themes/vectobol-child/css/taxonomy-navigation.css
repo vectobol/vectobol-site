@@ -1,27 +1,28 @@
 /* =========================================================
-   NAVIGATION SECONDAIRE — PROTOTYPE PAGE AEDES
-   Le header OceanWP est fixed : le bandeau se place dessous.
+   NAVIGATION SECONDAIRE — VECTOBOL
+   Le bandeau est rendu sous le header fixe OceanWP.
 ========================================================= */
 
 .vb-taxonomy-nav {
     position: sticky;
     top: 50px;
     z-index: 9980;
-    width: 100%;
-    background: #edf3f0;
-    border-top: 1px solid #e1ebe5;
-    border-bottom: 1px solid #cbd9d1;
-    box-shadow: 0 3px 8px rgba(24, 48, 42, 0.10);
+    width: calc(100% - 32px);
+    max-width: 1200px;
+    margin: 18px auto 28px;
+    padding: 5px;
+    background: #e4eee8;
+    border: 1px solid #c8d9cf;
+    border-radius: 10px;
+    box-shadow: 0 3px 9px rgba(24, 48, 42, 0.12);
 }
 
 .vb-taxonomy-nav__inner {
     display: flex;
     align-items: center;
     gap: 8px;
-    max-width: 1200px;
-    min-height: 52px;
-    margin: 0 auto;
-    padding: 7px 16px;
+    min-height: 48px;
+    padding: 5px 8px;
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
@@ -35,8 +36,8 @@
     align-items: center;
     min-height: 35px;
     padding: 7px 12px;
-    border: 1px solid #d5e0da;
-    border-radius: 5px;
+    border: 1px solid #cbd9d1;
+    border-radius: 6px;
     background: #ffffff;
     color: #315f57;
     font-size: 13px;
@@ -88,6 +89,11 @@
 @media screen and (max-width: 782px) {
     .vb-taxonomy-nav {
         top: 50px;
+        width: calc(100% - 20px);
+        margin-top: 14px;
+        margin-bottom: 24px;
+        padding: 4px;
+        border-radius: 9px;
     }
 
     body.admin-bar .vb-taxonomy-nav {
@@ -95,9 +101,9 @@
     }
 
     .vb-taxonomy-nav__inner {
-        min-height: 48px;
-        padding-right: 10px;
-        padding-left: 10px;
+        min-height: 44px;
+        padding-right: 6px;
+        padding-left: 6px;
         gap: 7px;
     }
 
