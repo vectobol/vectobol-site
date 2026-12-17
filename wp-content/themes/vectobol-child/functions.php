@@ -172,6 +172,36 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CSS — PAGE EXPLORER
+   Chargement uniquement sur les pages contenant .vb-explorer-page.
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin() || !is_singular('page')) {
+        return;
+    }
+
+    $post = get_post(get_queried_object_id());
+
+    if (!$post || strpos($post->post_content, 'vb-explorer-page') === false) {
+        return;
+    }
+
+    $explorer_css_path = get_stylesheet_directory() . '/css/explorer-page.css';
+
+    if (file_exists($explorer_css_path)) {
+        wp_enqueue_style(
+            'vectobol-explorer-page',
+            get_stylesheet_directory_uri() . '/css/explorer-page.css',
+            ['vectobol-child-style'],
+            filemtime($explorer_css_path)
+        );
+    }
+
+});
+
+
+/* =========================================================
    CSS — PAGE D'ACCUEIL
    Les sélecteurs de home.css sont limités à .vb-home-page.
 ========================================================= */
