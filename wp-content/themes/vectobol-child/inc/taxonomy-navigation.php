@@ -3,8 +3,8 @@
  * Navigation secondaire hiérarchique VECTOBOL.
  *
  * Le bandeau est inséré explicitement dans les pages avec le shortcode
- * [vb_taxonomy_navigation]. Les liens sont construits depuis la hiérarchie
- * réelle des pages WordPress et respectent la langue Polylang courante.
+ * [vb_taxonomy_navigation]. Il est disponible sur toutes les pages descendantes
+ * de la page « Explorer » et respecte la langue Polylang courante.
  */
 
 if (!defined('ABSPATH')) {
@@ -58,28 +58,35 @@ function vb_taxonomy_navigation_items($post_id) {
     $ancestors_nearest_first = get_post_ancestors($post_id);
     $ancestors_root_first = array_reverse($ancestors_nearest_first);
 
-    $species_root_id = vb_taxonomy_navigation_find_ancestor(
-        $ancestors_nearest_first,
-        '/(esp[eè]ces et biodiversit[eé]|species and biodiversity|especies y biodiversidad)/i'
-    );
-
     $explorer_root_id = vb_taxonomy_navigation_find_ancestor(
         $ancestors_nearest_first,
         '/^(explorer|explore|explorar)$/i'
     );
 
-    // Le shortcode est destiné aux pages appartenant à la rubrique scientifique.
-    if (!$species_root_id) {
+    // Le shortcode est réservé aux pages descendantes de « Explorer ».
+    if (!$explorer_root_id) {
         return [];
     }
 
-    // Chemin hiérarchique : racine scientifique, puis rubriques parentes.
-    // « Toutes les espèces » est placé au niveau des rubriques de groupes.
-    foreach ($ancestors_root_first as $ancestor_id) {
-        if ((int) $ancestor_id === $explorer_root_id) {
-            continue;
-        }
+    // Identifie la branche directe d'Explorer à laquelle appartient la page.
+    $explorer_position = array_search($explorer_root_id, $ancestors_root_first, true);
 
+    if ($explorer_position === false) {
+        return [];
+    }
+
+    $branch_ancestors = array_slice($ancestors_root_first, $explorer_position + 1);
+    $branch_root_id = !empty($branch_ancestors)
+        ? (int) $branch_ancestors[0]
+        : (int) $post_id;
+
+    $species_root_id = vb_taxonomy_navigation_find_ancestor(
+        $branch_ancestors,
+        '/(esp[eè]ces et biodiversit[eé]|species and biodiversity|especies y biodiversidad)/i'
+    );
+
+    // Chemin hiérarchique depuis la branche d'Explorer jusqu'à la page parente.
+    foreach ($branch_ancestors as $ancestor_id) {
         $items[] = [
             'id'      => (int) $ancestor_id,
             'title'   => get_the_title($ancestor_id),
@@ -88,6 +95,7 @@ function vb_taxonomy_navigation_items($post_id) {
             'kind'    => 'ancestor',
         ];
 
+        // « Toutes les espèces » reste un accès spécifique à cette branche.
         if ((int) $ancestor_id === $species_root_id) {
             foreach (vb_taxonomy_navigation_children($species_root_id) as $section) {
                 $title = remove_accents(get_the_title($section));
@@ -115,8 +123,7 @@ function vb_taxonomy_navigation_items($post_id) {
         'kind'    => 'current',
     ];
 
-    // Priorité aux pages enfants. Si la page n'a pas d'enfant publié,
-    // proposer les pages sœurs pour permettre la navigation latérale.
+    // Priorité aux pages enfants. Sans enfant publié, proposer les pages sœurs.
     $related_pages = vb_taxonomy_navigation_children($post_id);
     $related_kind = 'child';
 
@@ -140,21 +147,19 @@ function vb_taxonomy_navigation_items($post_id) {
         ];
     }
 
-    // Accès transversaux : autres rubriques directement sous « Explorer ».
-    if ($explorer_root_id) {
-        foreach (vb_taxonomy_navigation_children($explorer_root_id) as $section) {
-            if ((int) $section->ID === $species_root_id) {
-                continue;
-            }
-
-            $items[] = [
-                'id'      => (int) $section->ID,
-                'title'   => get_the_title($section),
-                'url'     => get_permalink($section),
-                'current' => false,
-                'kind'    => 'cross-link',
-            ];
+    // Accès transversaux : autres branches directement sous « Explorer ».
+    foreach (vb_taxonomy_navigation_children($explorer_root_id) as $section) {
+        if ((int) $section->ID === $branch_root_id) {
+            continue;
         }
+
+        $items[] = [
+            'id'      => (int) $section->ID,
+            'title'   => get_the_title($section),
+            'url'     => get_permalink($section),
+            'current' => false,
+            'kind'    => 'cross-link',
+        ];
     }
 
     // Élimine les doublons éventuels sans modifier l'ordre.
@@ -229,6 +234,9 @@ function vb_taxonomy_navigation_shortcode($atts = [], $content = null) {
 }
 add_shortcode('vb_taxonomy_navigation', 'vb_taxonomy_navigation_shortcode');
 
+/**
+ * Le bandeau est rendu dans wp_body_open pour préserver son comportement sticky.
+ */
 add_action('wp_body_open', 'vb_render_taxonomy_navigation', 20);
 
 /**
