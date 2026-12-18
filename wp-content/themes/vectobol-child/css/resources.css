@@ -114,8 +114,8 @@
 }
 
 .vb-resources-page > .vb-resources-row--external > .wp-block-column {
-    flex: 0 1 calc(50% - 12px);
-    max-width: calc(50% - 12px);
+    flex: 0 1 calc(50% - 12px) !important;
+    max-width: calc(50% - 12px) !important;
 }
 
 /* Survol discret sur les appareils avec pointeur */
