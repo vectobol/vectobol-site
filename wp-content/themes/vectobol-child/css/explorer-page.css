@@ -122,7 +122,7 @@
    Les deux rangées de la page Maladies restent ainsi homogènes. */
 @media (min-width: 782px) {
     .vb-explorer-page .wp-block-column > .wp-block-group {
-        min-height: 520px;
+        min-height: 480px;
     }
 }
 
