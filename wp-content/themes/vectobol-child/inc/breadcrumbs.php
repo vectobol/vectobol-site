@@ -46,7 +46,7 @@ function vb_breadcrumbs_find_h1_in_blocks($blocks) {
  * Renvoie le H1 Gutenberg d’une page, ou une chaîne vide si absent.
  */
 function vb_breadcrumbs_get_page_h1($page) {
-    if (!$page instanceof WP_Post || !has_blocks($page->post_content)) {
+    if (!($page instanceof WP_Post) || !has_blocks($page->post_content)) {
         return '';
     }
 
@@ -144,7 +144,7 @@ function vb_breadcrumbs_render_item($label, $url = '', $is_current = false) {
  * Construit le fil d’Ariane à partir des ancêtres WordPress.
  */
 function vb_breadcrumbs_get_markup($current_page) {
-    if (!$current_page instanceof WP_Post) {
+    if (!($current_page instanceof WP_Post)) {
         return '';
     }
 
@@ -166,7 +166,7 @@ function vb_breadcrumbs_get_markup($current_page) {
         $ancestor = get_post($ancestor_id);
 
         if (
-            !$ancestor instanceof WP_Post ||
+            !($ancestor instanceof WP_Post) ||
             $ancestor->post_type !== 'page' ||
             $ancestor->post_status !== 'publish' ||
             (int) $ancestor->ID === $front_page_id
