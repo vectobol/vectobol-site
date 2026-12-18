@@ -75,17 +75,17 @@
     cursor: default;
 }
 
-/* Liens transversaux : fond commun légèrement teinté pour les distinguer
-   des liens hiérarchiques, sans modifier le bouton de page courante. */
+/* Liens transversaux : teinte sable pour les distinguer nettement
+   du bandeau vert et des liens hiérarchiques blancs. */
 .vb-taxonomy-nav__link--cross-link {
     margin-left: 4px;
-    background: #edf3ef;
-    border-color: #c5d5cc;
+    background: #f5eee2;
+    border-color: #d8c6a8;
 }
 
 .vb-taxonomy-nav__link--cross-link:hover {
-    background: #e3ede7;
-    border-color: #9fb8aa;
+    background: #eee2cf;
+    border-color: #c5aa80;
 }
 
 .vb-taxonomy-nav__link--cross-link:first-of-type {
