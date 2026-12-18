@@ -10,6 +10,11 @@
     margin-top: 12px;
 }
 
+/* Espacement vertical régulier entre les rangées */
+.vb-resources-page > .wp-block-columns + .wp-block-columns {
+    margin-top: 24px !important;
+}
+
 /* Cartes : même langage graphique que la page Explorer */
 .vb-resources-page .wp-block-column {
     display: flex;
@@ -107,13 +112,13 @@
     outline-offset: 3px;
 }
 
-/* Cinquième carte : centrée sous la grille 2 × 2 */
-.vb-resources-page > .vb-resources-row--external {
+/* Dernière rangée : carte centrée et limitée à la largeur d'une carte standard.
+   Le sélecteur last-child évite de dépendre d'une classe supplémentaire dans Gutenberg. */
+.vb-resources-page > .wp-block-columns:last-child {
     justify-content: center;
-    margin-top: 24px;
 }
 
-.vb-resources-page > .vb-resources-row--external > .wp-block-column {
+.vb-resources-page > .wp-block-columns:last-child > .wp-block-column {
     flex: 0 1 calc(50% - 12px) !important;
     max-width: calc(50% - 12px) !important;
 }
@@ -136,17 +141,13 @@
         padding: 16px;
     }
 
-    .vb-resources-page > .vb-resources-row--external {
-        margin-top: 18px;
+    .vb-resources-page > .wp-block-columns:last-child > .wp-block-column {
+        flex-basis: 100% !important;
+        max-width: 100% !important;
     }
 }
 
 @media (max-width: 600px) {
-    .vb-resources-page > .vb-resources-row--external > .wp-block-column {
-        flex-basis: 100%;
-        max-width: 100%;
-    }
-
     .vb-resources-page .vb-resource-card {
         padding: 14px;
     }
