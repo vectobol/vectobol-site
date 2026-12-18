@@ -3,19 +3,18 @@
    Styles limités au groupe .vb-resources-page.
 ========================================================= */
 
-/* Rangées de cartes */
+/* Rangées de cartes : alignement et espacement */
 .vb-resources-page > .wp-block-columns {
     align-items: stretch !important;
     gap: 24px;
     margin-top: 12px;
 }
 
-/* Espacement vertical régulier entre les rangées */
 .vb-resources-page > .wp-block-columns + .wp-block-columns {
-    margin-top: 24px !important;
+    margin-top: 28px !important;
 }
 
-/* Cartes : même langage graphique que la page Explorer */
+/* Colonnes et cartes */
 .vb-resources-page .wp-block-column {
     display: flex;
     min-width: 0;
@@ -23,8 +22,9 @@
 
 .vb-resources-page .vb-resource-card {
     display: flex;
-    flex: 1 1 auto;
+    flex: 1 1 100%;
     flex-direction: column;
+    width: 100%;
     min-width: 0;
     height: 100%;
     box-sizing: border-box;
@@ -36,7 +36,29 @@
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* Images */
+/* Pictogrammes SVG */
+.vb-resources-page .vb-resource-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    color: #315f57;
+}
+
+.vb-resources-page .vb-resource-icon svg {
+    display: block;
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
+    max-height: 44px;
+    color: #315f57;
+    stroke: currentColor;
+}
+
+/* Images éventuelles : conservées si une carte en utilise */
 .vb-resources-page .vb-resource-card .wp-block-image {
     width: 100%;
     aspect-ratio: 5 / 4;
@@ -112,13 +134,13 @@
     outline-offset: 3px;
 }
 
-/* Dernière rangée : carte centrée et limitée à la largeur d'une carte standard.
-   Le sélecteur last-child évite de dépendre d'une classe supplémentaire dans Gutenberg. */
-.vb-resources-page > .wp-block-columns:last-child {
+/* Troisième rangée : carte externe centrée, largeur d'une carte standard.
+   La classe est portée par le bloc Gutenberg Colonnes. */
+.vb-resources-page > .wp-block-columns.vb-resources-row--external {
     justify-content: center;
 }
 
-.vb-resources-page > .wp-block-columns:last-child > .wp-block-column {
+.vb-resources-page > .wp-block-columns.vb-resources-row--external > .wp-block-column {
     flex: 0 1 calc(50% - 12px) !important;
     max-width: calc(50% - 12px) !important;
 }
@@ -137,13 +159,13 @@
         gap: 18px;
     }
 
-    .vb-resources-page .vb-resource-card {
-        padding: 16px;
-    }
-
-    .vb-resources-page > .wp-block-columns:last-child > .wp-block-column {
+    .vb-resources-page > .wp-block-columns.vb-resources-row--external > .wp-block-column {
         flex-basis: 100% !important;
         max-width: 100% !important;
+    }
+
+    .vb-resources-page .vb-resource-card {
+        padding: 16px;
     }
 }
 
