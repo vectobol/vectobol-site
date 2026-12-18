@@ -32,3 +32,15 @@
         font-size: 0.75rem;
     }
 }
+
+
+/* Séparateurs du fil d’Ariane natif. */
+.vb-breadcrumbs__separator {
+    display: inline-block;
+    padding: 0 0.45em;
+    color: #9aa3af;
+}
+
+.vb-breadcrumbs__item {
+    display: inline;
+}
