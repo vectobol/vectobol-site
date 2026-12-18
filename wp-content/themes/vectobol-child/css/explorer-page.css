@@ -3,6 +3,11 @@
    Styles limités au groupe .vb-explorer-page.
 ========================================================= */
 
+/* Espacement entre deux groupes de cartes successifs (page Maladies) */
+.vb-explorer-page + .vb-explorer-page {
+    margin-top: 32px;
+}
+
 /* Grille des trois rubriques */
 .vb-explorer-page > .wp-block-columns {
     align-items: stretch !important;
