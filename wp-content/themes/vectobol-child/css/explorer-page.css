@@ -113,6 +113,14 @@
     }
 }
 
+/* Hauteur minimale commune aux cartes sur ordinateur.
+   Les deux rangées de la page Maladies restent ainsi homogènes. */
+@media (min-width: 782px) {
+    .vb-explorer-page .wp-block-column > .wp-block-group {
+        min-height: 520px;
+    }
+}
+
 /* Tablette et mobile */
 @media (max-width: 781px) {
     .vb-explorer-page > .wp-block-columns {
