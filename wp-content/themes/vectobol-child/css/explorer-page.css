@@ -28,7 +28,7 @@
     min-width: 0;
     height: 100%;
     box-sizing: border-box;
-    padding: 18px;
+    padding: 18px 18px 10px;
     background: #f1f4f3;
     border: 1px solid #dce5e2;
     border-radius: 10px;
@@ -133,7 +133,7 @@
     }
 
     .vb-explorer-page .wp-block-column > .wp-block-group {
-        padding: 16px;
+        padding: 16px 16px 10px;
     }
 
     .vb-explorer-page .wp-block-image {
@@ -147,7 +147,7 @@
     }
 
     .vb-explorer-page .wp-block-column > .wp-block-group {
-        padding: 14px;
+        padding: 14px 14px 10px;
     }
 
     .vb-explorer-page h3 {
