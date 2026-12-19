@@ -232,6 +232,36 @@ add_action('wp_enqueue_scripts', function () {
 
 
 /* =========================================================
+   CSS — RESSOURCES SCIENTIFIQUES EXTERNES
+   Chargement uniquement sur les pages contenant .vb-external-resources.
+========================================================= */
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_admin() || !is_singular('page')) {
+        return;
+    }
+
+    $post = get_post(get_queried_object_id());
+
+    if (!$post || strpos($post->post_content, 'vb-external-resources') === false) {
+        return;
+    }
+
+    $external_resources_css_path = get_stylesheet_directory() . '/css/external-resources.css';
+
+    if (file_exists($external_resources_css_path)) {
+        wp_enqueue_style(
+            'vectobol-external-resources',
+            get_stylesheet_directory_uri() . '/css/external-resources.css',
+            ['vectobol-child-style'],
+            filemtime($external_resources_css_path)
+        );
+    }
+
+});
+
+
+/* =========================================================
    CSS — PAGE D'ACCUEIL
    Les sélecteurs de home.css sont limités à .vb-home-page.
 ========================================================= */
